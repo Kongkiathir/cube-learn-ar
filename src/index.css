@@ -4,45 +4,45 @@
 
 @layer base {
   :root {
-    --background: 210 40% 99%;
-    --foreground: 215 35% 18%;
+    --background: 350 50% 99%;
+    --foreground: 340 30% 18%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 35% 18%;
+    --card-foreground: 340 30% 18%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 35% 18%;
+    --popover-foreground: 340 30% 18%;
 
-    --primary: 210 90% 54%;
+    --primary: 335 80% 58%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 200 95% 65%;
+    --primary-glow: 340 95% 75%;
 
-    --secondary: 155 55% 48%;
+    --secondary: 350 75% 70%;
     --secondary-foreground: 0 0% 100%;
 
-    --accent: 38 95% 60%;
-    --accent-foreground: 215 35% 18%;
+    --accent: 25 95% 72%;
+    --accent-foreground: 340 40% 20%;
 
-    --muted: 210 30% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 340 40% 97%;
+    --muted-foreground: 340 12% 48%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 30% 90%;
-    --input: 210 30% 90%;
-    --ring: 210 90% 54%;
+    --border: 340 35% 92%;
+    --input: 340 35% 92%;
+    --ring: 335 80% 58%;
 
     --radius: 1rem;
 
-    --gradient-hero: linear-gradient(135deg, hsl(210 90% 54%) 0%, hsl(200 95% 65%) 50%, hsl(155 55% 58%) 100%);
-    --gradient-soft: linear-gradient(180deg, hsl(210 60% 98%) 0%, hsl(155 40% 97%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 50% 98%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(38 95% 60%) 0%, hsl(28 95% 58%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(335 85% 62%) 0%, hsl(340 95% 75%) 50%, hsl(20 95% 80%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(345 70% 98%) 0%, hsl(350 60% 97%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(345 60% 98%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(25 95% 72%) 0%, hsl(340 90% 75%) 100%);
 
-    --shadow-soft: 0 4px 20px -4px hsl(210 60% 50% / 0.12);
-    --shadow-elegant: 0 20px 50px -15px hsl(210 80% 40% / 0.25);
-    --shadow-glow: 0 0 60px hsl(200 95% 65% / 0.4);
+    --shadow-soft: 0 4px 20px -4px hsl(335 70% 60% / 0.15);
+    --shadow-elegant: 0 20px 50px -15px hsl(335 80% 50% / 0.28);
+    --shadow-glow: 0 0 60px hsl(340 95% 75% / 0.45);
 
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
