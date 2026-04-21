@@ -90,7 +90,7 @@ const Demo = () => (
           ดูตัวอย่างการสแกน การโต้ตอบ และการใช้งานในห้องเรียนจริง — พร้อมรองรับคำบรรยายภาษาไทย
         </p>
       </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
         {videos.map((v, i) => (
           <VideoCard key={i} video={v} index={i} />
         ))}
