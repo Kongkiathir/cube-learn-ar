@@ -1,4 +1,9 @@
 import { ImagePlus } from "lucide-react";
+import arEarthCrust from "@/assets/ar-earth-crust.jpg";
+import arMantle from "@/assets/ar-mantle.jpg";
+import arCoreLayers from "@/assets/ar-core-layers.jpg";
+import arOuterCore from "@/assets/ar-outer-core.jpg";
+import arInnerCore from "@/assets/ar-inner-core.jpg";
 
 type Photo = {
   caption: string;
@@ -7,11 +12,11 @@ type Photo = {
 };
 
 const photos: Photo[] = [
-  { caption: "นักเรียนสแกน AR Cube ในชั้นเรียน", alt: "นักเรียนสแกน AR Cube" },
-  { caption: "กิจกรรมกลุ่ม สำรวจโครงสร้างโลก 3 มิติ", alt: "กิจกรรมกลุ่ม AR" },
-  { caption: "ครูสาธิตการใช้ Flash Cards กับแอป", alt: "ครูสาธิตการใช้ Flash Cards" },
-  { caption: "นักเรียนพับ AR Marker Cube ด้วยตนเอง", alt: "พับ AR Cube" },
-  { caption: "การปะทุของภูเขาไฟแสดงผลบนแท็บเล็ต", alt: "AR ภูเขาไฟ" },
+  { caption: "AR แสดงโลกทั้งใบ — เห็นเปลือกโลก ทวีป และมหาสมุทรแบบ 3 มิติ", alt: "AR โลกแสดงเปลือกโลกและทวีป", src: arEarthCrust },
+  { caption: "ผ่าชั้น Lower Mantle และ Upper Mantle ให้นักเรียนสำรวจ", alt: "AR แสดงชั้น Mantle ของโลก", src: arMantle },
+  { caption: "เจาะลึกถึง Outer Core และ Inner Core พร้อมป้ายกำกับ", alt: "AR แสดง Outer Core และ Inner Core", src: arCoreLayers },
+  { caption: "ภาพระยะใกล้ของแกนชั้นนอกที่หลอมเหลว (Outer Core)", alt: "AR ระยะใกล้ Outer Core", src: arOuterCore },
+  { caption: "Inner Core เรืองแสง — เรียนรู้โครงสร้างภายในโลกอย่างเห็นภาพ", alt: "AR Inner Core เรืองแสง", src: arInnerCore },
   { caption: "บรรยากาศห้องเรียน Active Learning", alt: "บรรยากาศห้องเรียน" },
 ];
 
