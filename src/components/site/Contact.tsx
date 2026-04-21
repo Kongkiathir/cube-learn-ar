@@ -15,7 +15,7 @@ const Contact = () => (
         <div className="mt-8 space-y-4">
           {[
             { icon: Building2, label: "หน่วยงาน", value: "คณะครุศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย" },
-            { icon: Mail, label: "อีเมล", value: "contact@cu-ai.education" },
+            { icon: Mail, label: "อีเมล", value: "kongkiat.hir@gmail.com" },
             { icon: Phone, label: "โทรศัพท์", value: "+66 (0) 2 218 2565" },
             { icon: MapPin, label: "ที่อยู่", value: "ถนนพญาไท แขวงวังใหม่ เขตปทุมวัน กรุงเทพฯ 10330" },
           ].map((c, i) => (
