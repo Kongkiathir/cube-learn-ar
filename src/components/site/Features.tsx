@@ -19,7 +19,7 @@ const Features = () => (
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {features.map((f, i) => (
-          <div key={i} className={`relative rounded-2xl p-7 bg-gradient-to-br ${f.tone} border border-white shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-smooth overflow-hidden`}>
+          <div key={i} className={`card-hover rounded-2xl p-7 bg-gradient-to-br ${f.tone} border border-white shadow-soft overflow-hidden`}>
             <div className={`h-14 w-14 rounded-2xl bg-white grid place-items-center ${f.color} shadow-soft mb-5`}>
               <f.icon className="h-7 w-7" />
             </div>
