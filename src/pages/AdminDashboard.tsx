@@ -31,6 +31,7 @@ interface AnalyticsEvent {
   browser: string | null;
   os: string | null;
   referrer: string | null;
+  user_agent: string | null;
   created_at: string;
 }
 
