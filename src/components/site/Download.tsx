@@ -2,9 +2,9 @@ import { Button } from "@/components/ui/button";
 import { FileDown, Smartphone, BookOpen, Box, Layers } from "lucide-react";
 
 const kits = [
-  { grade: "ประถมศึกษาปีที่ 1", subject: "ภาษาไทย", topics: "พยัญชนะ สระ คำพื้นฐาน", color: "from-sky-50 to-blue-50", border: "border-primary/20", badge: "bg-primary/10 text-primary" },
-  { grade: "ประถมศึกษาปีที่ 2", subject: "วิทยาศาสตร์", topics: "พืช สัตว์ ปรากฏการณ์ธรรมชาติ", color: "from-emerald-50 to-green-50", border: "border-secondary/20", badge: "bg-secondary/10 text-secondary" },
-  { grade: "ประถมศึกษาปีที่ 3", subject: "วิทยาศาสตร์", topics: "โครงสร้างโลก ภูเขาไฟ ระบบสุริยะ", color: "from-amber-50 to-orange-50", border: "border-accent/30", badge: "bg-accent/20 text-accent-foreground" },
+  { grade: "ประถมศึกษาปีที่ 1", subject: "ภาษาไทย", topics: "พยัญชนะ สระ คำพื้นฐาน", color: "from-pink-50 to-rose-50", border: "border-primary/20", badge: "bg-primary/10 text-primary" },
+  { grade: "ประถมศึกษาปีที่ 2", subject: "วิทยาศาสตร์", topics: "พืช สัตว์ ปรากฏการณ์ธรรมชาติ", color: "from-rose-50 to-pink-100", border: "border-secondary/30", badge: "bg-secondary/15 text-secondary" },
+  { grade: "ประถมศึกษาปีที่ 3", subject: "วิทยาศาสตร์", topics: "โครงสร้างโลก ภูเขาไฟ ระบบสุริยะ", color: "from-fuchsia-50 to-pink-50", border: "border-primary/25", badge: "bg-accent text-accent-foreground" },
 ];
 
 const kitContents = [
