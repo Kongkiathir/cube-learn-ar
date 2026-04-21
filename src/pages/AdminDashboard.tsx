@@ -174,6 +174,33 @@ const AdminDashboard = () => {
       </header>
 
       <main className="container py-8 space-y-6">
+        <Card className="p-5">
+          <div className="flex items-start gap-3 mb-4">
+            <div className="h-10 w-10 rounded-xl bg-primary/10 grid place-items-center text-primary shrink-0">
+              <Shield className="h-5 w-5" />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-bold">กำหนดสิทธิ์ Admin</h3>
+              <p className="text-xs text-muted-foreground">
+                ผู้ใช้ต้องสมัครสมาชิกผ่าน <code>/admin/login</code> ก่อน จากนั้นกรอกอีเมลแล้วกดปุ่มเพื่อให้สิทธิ์ admin (กดซ้ำได้ปลอดภัย)
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Input
+              type="email"
+              placeholder="email@example.com"
+              value={grantEmail}
+              onChange={(e) => setGrantEmail(e.target.value)}
+              disabled={granting}
+            />
+            <Button onClick={grantAdmin} disabled={granting || !grantEmail.trim()}>
+              <UserPlus className="h-4 w-4 mr-1.5" />
+              {granting ? "กำลังกำหนด..." : "กำหนดเป็น Admin"}
+            </Button>
+          </div>
+        </Card>
+
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           <StatCard icon={Eye} label="Page Views" value={stats.pageViews} />
           <StatCard icon={Activity} label="Sessions" value={stats.sessions} />
