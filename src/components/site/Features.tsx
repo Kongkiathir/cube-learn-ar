@@ -1,12 +1,12 @@
 import { Mountain, Layers3, Printer, Coins, Wifi, Network } from "lucide-react";
 
 const features = [
-  { icon: Mountain, title: "AR ภูเขาไฟปะทุ 3 มิติ", desc: "แสดงการปะทุพร้อมป้ายคำศัพท์ Ash, Vent, Lava ฯลฯ", tone: "from-orange-100 to-amber-50", color: "text-accent-foreground" },
-  { icon: Layers3, title: "โครงสร้างภายในโลก", desc: "Crust • Mantle • Outer Core • Inner Core ในรูปแบบ 3 มิติ", tone: "from-blue-100 to-sky-50", color: "text-primary" },
-  { icon: Printer, title: "พิมพ์ใช้เองได้ (PDF)", desc: "AR Cube + Flash Cards พร้อมพิมพ์บนกระดาษ A4", tone: "from-emerald-100 to-green-50", color: "text-secondary" },
-  { icon: Coins, title: "Low-cost Innovation", desc: "ใช้งานได้โดยไม่ต้องใช้อุปกรณ์ราคาแพง", tone: "from-violet-100 to-indigo-50", color: "text-primary" },
-  { icon: Wifi, title: "Online + Offline", desc: "ใช้ผ่านเว็บ/วิดีโอ หรือพิมพ์ + แอปพลิเคชัน", tone: "from-cyan-100 to-teal-50", color: "text-secondary" },
-  { icon: Network, title: "ขยายผลระดับประเทศ", desc: "รองรับการนำไปใช้ในสถานศึกษาทั่วประเทศ", tone: "from-rose-100 to-pink-50", color: "text-accent-foreground" },
+  { icon: Mountain, title: "AR ภูเขาไฟปะทุ 3 มิติ", desc: "แสดงการปะทุพร้อมป้ายคำศัพท์ Ash, Vent, Lava ฯลฯ", tone: "from-rose-100 to-pink-50", color: "text-primary" },
+  { icon: Layers3, title: "โครงสร้างภายในโลก", desc: "Crust • Mantle • Outer Core • Inner Core ในรูปแบบ 3 มิติ", tone: "from-pink-100 to-rose-50", color: "text-primary" },
+  { icon: Printer, title: "พิมพ์ใช้เองได้ (PDF)", desc: "AR Cube + Flash Cards พร้อมพิมพ์บนกระดาษ A4", tone: "from-fuchsia-100 to-pink-50", color: "text-secondary" },
+  { icon: Coins, title: "Low-cost Innovation", desc: "ใช้งานได้โดยไม่ต้องใช้อุปกรณ์ราคาแพง", tone: "from-pink-100 to-rose-50", color: "text-primary" },
+  { icon: Wifi, title: "Online + Offline", desc: "ใช้ผ่านเว็บ/วิดีโอ หรือพิมพ์ + แอปพลิเคชัน", tone: "from-rose-50 to-pink-100", color: "text-secondary" },
+  { icon: Network, title: "ขยายผลระดับประเทศ", desc: "รองรับการนำไปใช้ในสถานศึกษาทั่วประเทศ", tone: "from-pink-50 to-fuchsia-100", color: "text-primary" },
 ];
 
 const Features = () => (
