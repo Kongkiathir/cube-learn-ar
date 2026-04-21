@@ -4,6 +4,11 @@ import arMantle from "@/assets/ar-mantle.jpg";
 import arCoreLayers from "@/assets/ar-core-layers.jpg";
 import arOuterCore from "@/assets/ar-outer-core.jpg";
 import arInnerCore from "@/assets/ar-inner-core.jpg";
+import arVolcanoEruption from "@/assets/ar-volcano-eruption.jpg";
+import arVolcanoAsh from "@/assets/ar-volcano-ash.jpg";
+import arVolcanoVent from "@/assets/ar-volcano-vent.jpg";
+import arVolcanoAngle from "@/assets/ar-volcano-angle.jpg";
+import arVolcanoTop from "@/assets/ar-volcano-top.jpg";
 
 type Photo = {
   caption: string;
@@ -17,6 +22,11 @@ const photos: Photo[] = [
   { caption: "เจาะลึกถึง Outer Core และ Inner Core พร้อมป้ายกำกับ", alt: "AR แสดง Outer Core และ Inner Core", src: arCoreLayers },
   { caption: "ภาพระยะใกล้ของแกนชั้นนอกที่หลอมเหลว (Outer Core)", alt: "AR ระยะใกล้ Outer Core", src: arOuterCore },
   { caption: "Inner Core เรืองแสง — เรียนรู้โครงสร้างภายในโลกอย่างเห็นภาพ", alt: "AR Inner Core เรืองแสง", src: arInnerCore },
+  { caption: "ภูเขาไฟปะทุแบบ AR — เห็นเถ้าภูเขาไฟพุ่งสู่ท้องฟ้า", alt: "AR ภูเขาไฟปะทุ", src: arVolcanoEruption },
+  { caption: "ผ่าโครงสร้างภูเขาไฟ เห็น Vent, Sill และทางเดินของลาวา", alt: "AR ผ่าโครงสร้างภูเขาไฟ", src: arVolcanoVent },
+  { caption: "มุมเฉียงของแบบจำลองภูเขาไฟพร้อมเถ้าภูเขาไฟ (Ash)", alt: "AR ภูเขาไฟมุมเฉียง", src: arVolcanoAsh },
+  { caption: "มองจากด้านบน — ปากปล่องภูเขาไฟและพื้นดินโดยรอบ", alt: "AR ภูเขาไฟมุมบน", src: arVolcanoAngle },
+  { caption: "ภาพรวมการปะทุ — เถ้าและควันลอยตัวเหนือเกาะภูเขาไฟ", alt: "AR ภูเขาไฟภาพรวม", src: arVolcanoTop },
   { caption: "บรรยากาศห้องเรียน Active Learning", alt: "บรรยากาศห้องเรียน" },
 ];
 
