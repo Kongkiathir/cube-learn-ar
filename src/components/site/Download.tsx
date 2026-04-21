@@ -41,7 +41,7 @@ const Download = () => (
 
       <div className="grid md:grid-cols-3 gap-6">
         {kits.map((k, i) => (
-          <div key={i} className={`bg-gradient-to-br ${k.color} rounded-2xl p-7 border ${k.border} shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-smooth`}>
+          <div key={i} className={`card-hover bg-gradient-to-br ${k.color} rounded-2xl p-7 border ${k.border} shadow-soft`}>
             <span className={`inline-block text-xs font-semibold px-3 py-1 rounded-full ${k.badge}`}>{k.grade}</span>
             <h3 className="mt-4 text-2xl font-bold">{k.subject}</h3>
             <p className="mt-2 text-muted-foreground text-sm">{k.topics}</p>
