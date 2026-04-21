@@ -8,6 +8,7 @@ const IGNORE_FILES = new Set<string>([
   // shadcn primitives we don't want to police
   "components/ui/sidebar.tsx",
   "components/ui/chart.tsx",
+  "components/ui/toast.tsx",
 ]);
 
 function walk(dir: string, out: string[] = []): string[] {
