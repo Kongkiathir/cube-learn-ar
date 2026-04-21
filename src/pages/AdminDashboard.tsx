@@ -166,6 +166,9 @@ const AdminDashboard = () => {
             </div>
           </div>
           <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={() => navigate("/admin/debug")}>
+              <Shield className="h-4 w-4 mr-1.5" />Debug
+            </Button>
             <Button variant="outline" size="sm" onClick={() => navigate("/")}>กลับหน้าเว็บ</Button>
             <Button variant="ghost" size="sm" onClick={signOut}>
               <LogOut className="h-4 w-4 mr-1.5" />ออกจากระบบ

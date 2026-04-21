@@ -52,14 +52,22 @@ const AdminLogin = () => {
   return (
     <div className="min-h-screen grid place-items-center bg-gradient-soft px-4">
       <div className="w-full max-w-md bg-card rounded-2xl p-8 border border-border/60 shadow-elegant">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="h-12 w-12 rounded-xl bg-gradient-hero grid place-items-center text-primary-foreground shadow-soft">
-            <Lock className="h-5 w-5" />
+        <div className="flex items-center justify-between gap-3 mb-6">
+          <div className="flex items-center gap-3">
+            <div className="h-12 w-12 rounded-xl bg-gradient-hero grid place-items-center text-primary-foreground shadow-soft">
+              <Lock className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="font-display font-bold text-xl">Admin Panel</h1>
+              <p className="text-sm text-muted-foreground">CU-AI Project</p>
+            </div>
           </div>
-          <div>
-            <h1 className="font-display font-bold text-xl">Admin Panel</h1>
-            <p className="text-sm text-muted-foreground">CU-AI Project</p>
-          </div>
+          <a
+            href="/admin/debug"
+            className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1 underline-offset-4 hover:underline"
+          >
+            Debug →
+          </a>
         </div>
 
         <form onSubmit={handle} className="space-y-4">
