@@ -76,7 +76,7 @@ const Proposal = () => (
         </div>
 
         {/* What's inside */}
-        <div className="bg-gradient-card rounded-3xl p-7 border border-border/60 shadow-soft">
+        <div className="card-hover bg-gradient-card rounded-3xl p-7 border border-border/60 shadow-soft">
           <h3 className="font-bold text-lg mb-4">What's inside</h3>
           <ul className="space-y-3 text-sm">
             {[
@@ -104,7 +104,7 @@ const Proposal = () => (
         {proposalBlocks.map((b, i) => (
           <div
             key={i}
-            className={`rounded-2xl p-6 bg-gradient-to-br ${b.tone} border border-white shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-smooth`}
+            className={`card-hover rounded-2xl p-6 bg-gradient-to-br ${b.tone} border border-white shadow-soft`}
           >
             <div className={`h-12 w-12 rounded-xl bg-white grid place-items-center ${b.color} shadow-soft mb-4`}>
               <b.icon className="h-6 w-6" />

@@ -45,7 +45,7 @@ const Gallery = () => (
         {photos.map((p, i) => (
           <figure
             key={i}
-            className="group bg-gradient-card rounded-2xl overflow-hidden border border-border/60 shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-smooth"
+            className="card-hover group bg-gradient-card rounded-2xl overflow-hidden border border-border/60 shadow-soft"
           >
             <div className="relative aspect-[4/3] bg-gradient-to-br from-muted to-secondary/10 overflow-hidden">
               {p.src ? (
