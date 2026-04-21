@@ -44,7 +44,7 @@ export async function trackEvent(
       event_type: eventType,
       page_path: pagePath ?? window.location.pathname + window.location.hash,
       session_id: getSessionId(),
-      details,
+      details: details as never,
       device_type: device,
       browser,
       os,
