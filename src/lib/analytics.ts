@@ -40,7 +40,7 @@ export async function trackEvent(
 ) {
   try {
     const { device, browser, os } = detectDevice();
-    await supabase.from("analytics_events").insert({
+    await supabase.from("analytics_events").insert([{
       event_type: eventType,
       page_path: pagePath ?? window.location.pathname + window.location.hash,
       session_id: getSessionId(),
