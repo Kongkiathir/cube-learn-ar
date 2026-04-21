@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { PlayCircle, Download, Sparkles } from "lucide-react";
-import heroImg from "@/assets/hero-ar.jpg";
+import heroImg from "@/assets/hero-cula-ar.jpeg";
 
 const Hero = () => {
   return (
@@ -50,7 +50,7 @@ const Hero = () => {
           <div className="absolute inset-0 bg-gradient-hero rounded-[2.5rem] blur-2xl opacity-30 animate-pulse-glow" />
           <img
             src={heroImg}
-            alt="นักเรียนใช้สื่อ AR กับ Cube Marker และแท็บเล็ต"
+            alt="สื่อการเรียนรู้ AR จุฬาฯ — นักเรียนใช้แท็บเล็ตสำรวจโมเดลสมอง 3 มิติ ที่มหาวิทยาลัยจุฬาลงกรณ์"
             className="relative rounded-[2rem] shadow-elegant w-full animate-float-slow"
           />
           <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-elegant p-4 flex items-center gap-3 animate-float">
