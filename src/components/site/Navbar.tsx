@@ -28,7 +28,7 @@ const Navbar = () => {
         </a>
         <div className="hidden lg:flex items-center gap-6">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium text-muted-foreground hover:text-primary transition-smooth">
+            <a key={l.href} href={l.href} className="relative text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-full after:scale-x-0 after:origin-right after:bg-gradient-hero after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-left">
               {l.label}
             </a>
           ))}
