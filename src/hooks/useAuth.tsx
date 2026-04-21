@@ -31,13 +31,38 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         .eq("user_id", uid)
         .eq("role", "admin")
         .maybeSingle();
-      setIsAdmin(!!data);
+      const admin = !!data;
+      setIsAdmin(admin);
+      return admin;
     };
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+    const logLogin = async (uid: string, email: string | undefined, admin: boolean) => {
+      let ip: string | null = null;
+      try {
+        const r = await fetch("https://api.ipify.org?format=json");
+        const j = await r.json();
+        ip = j?.ip ?? null;
+      } catch { /* ignore */ }
+      try {
+        const { trackEvent } = await import("@/lib/analytics");
+        await trackEvent("admin_login", {
+          user_id: uid,
+          email: email ?? null,
+          is_admin: admin,
+          ip,
+        });
+      } catch { /* ignore */ }
+    };
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);
       if (s?.user) {
-        setTimeout(() => checkAdmin(s.user.id), 0);
+        setTimeout(async () => {
+          const admin = await checkAdmin(s.user.id);
+          if (event === "SIGNED_IN") {
+            logLogin(s.user.id, s.user.email, admin);
+          }
+        }, 0);
       } else {
         setIsAdmin(false);
       }
