@@ -55,6 +55,27 @@ const AdminDashboard = () => {
   const [subs, setSubs] = useState<Submission[]>([]);
   const [events, setEvents] = useState<AnalyticsEvent[]>([]);
   const [busy, setBusy] = useState(true);
+  const [grantEmail, setGrantEmail] = useState("");
+  const [granting, setGranting] = useState(false);
+
+  const grantAdmin = async () => {
+    const email = grantEmail.trim();
+    if (!email) return;
+    setGranting(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("assign-admin-role", {
+        body: { email },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      toast.success("กำหนดสิทธิ์ admin สำเร็จ", { description: email });
+      setGrantEmail("");
+    } catch (e) {
+      toast.error("ไม่สำเร็จ", { description: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setGranting(false);
+    }
+  };
 
   useEffect(() => {
     if (!loading && (!session || !isAdmin)) {
