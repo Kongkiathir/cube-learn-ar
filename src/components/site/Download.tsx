@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { FileDown, Smartphone, BookOpen, Box, Layers } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const kits = [
   { grade: "ประถมศึกษาปีที่ 1", subject: "ภาษาไทย", topics: "พยัญชนะ สระ คำพื้นฐาน", color: "from-accent/50 to-muted", border: "border-primary/20", badge: "bg-primary/10 text-primary" },
@@ -46,13 +47,13 @@ const Download = () => (
             <h3 className="mt-4 text-2xl font-bold">{k.subject}</h3>
             <p className="mt-2 text-muted-foreground text-sm">{k.topics}</p>
             <div className="mt-6 space-y-2">
-              <Button variant="hero" size="sm" className="w-full justify-start">
+              <Button variant="hero" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "pdf" })}>
                 <FileDown /> ดาวน์โหลด PDF
               </Button>
-              <Button variant="soft" size="sm" className="w-full justify-start">
+              <Button variant="soft" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "app" })}>
                 <Smartphone /> ดาวน์โหลดแอป
               </Button>
-              <Button variant="ghost" size="sm" className="w-full justify-start">
+              <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "guide" })}>
                 <BookOpen /> คู่มือครู
               </Button>
             </div>
