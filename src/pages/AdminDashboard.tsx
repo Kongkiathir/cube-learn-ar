@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, Mail, Eye, Download, Send, Activity, Trash2 } from "lucide-react";
+import { LogOut, Mail, Eye, Download, Send, Activity, Trash2, Shield, UserPlus } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
 interface Submission {
