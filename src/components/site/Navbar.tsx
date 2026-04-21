@@ -1,0 +1,60 @@
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#features", label: "Features" },
+  { href: "#demo", label: "Demo" },
+  { href: "#download", label: "Download" },
+  { href: "#how", label: "How it works" },
+  { href: "#impact", label: "Impact" },
+  { href: "#contact", label: "Contact" },
+];
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-lg bg-background/70 border-b border-border/60">
+      <nav className="container flex h-16 items-center justify-between">
+        <a href="#" className="flex items-center gap-2 font-display font-bold text-lg">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-hero text-primary-foreground shadow-soft">
+            AR
+          </span>
+          <span>CU-AI</span>
+        </a>
+        <div className="hidden md:flex items-center gap-7">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="text-sm font-medium text-muted-foreground hover:text-primary transition-smooth">
+              {l.label}
+            </a>
+          ))}
+        </div>
+        <div className="hidden md:block">
+          <Button variant="hero" size="sm" asChild>
+            <a href="#download">Get Kit</a>
+          </Button>
+        </div>
+        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          {open ? <X /> : <Menu />}
+        </button>
+      </nav>
+      {open && (
+        <div className="md:hidden border-t border-border bg-background">
+          <div className="container py-4 flex flex-col gap-3">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-sm font-medium py-2">
+                {l.label}
+              </a>
+            ))}
+            <Button variant="hero" size="sm" asChild>
+              <a href="#download">Get Kit</a>
+            </Button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Navbar;
