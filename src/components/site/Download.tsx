@@ -1,20 +1,44 @@
 import { Button } from "@/components/ui/button";
-import { FileDown, Smartphone, BookOpen } from "lucide-react";
+import { FileDown, Smartphone, BookOpen, Box, Layers } from "lucide-react";
 
 const kits = [
-  { grade: "Grade 1", subject: "Thai Language", topics: "Consonants, vowels, basic words", color: "from-sky-50 to-blue-50", border: "border-primary/20", badge: "bg-primary/10 text-primary" },
-  { grade: "Grade 2", subject: "Science", topics: "Plants, animals, weather", color: "from-emerald-50 to-green-50", border: "border-secondary/20", badge: "bg-secondary/10 text-secondary" },
-  { grade: "Grade 3", subject: "Science", topics: "Earth layers, volcano, solar system", color: "from-amber-50 to-orange-50", border: "border-accent/30", badge: "bg-accent/20 text-accent-foreground" },
+  { grade: "ประถมศึกษาปีที่ 1", subject: "ภาษาไทย", topics: "พยัญชนะ สระ คำพื้นฐาน", color: "from-sky-50 to-blue-50", border: "border-primary/20", badge: "bg-primary/10 text-primary" },
+  { grade: "ประถมศึกษาปีที่ 2", subject: "วิทยาศาสตร์", topics: "พืช สัตว์ ปรากฏการณ์ธรรมชาติ", color: "from-emerald-50 to-green-50", border: "border-secondary/20", badge: "bg-secondary/10 text-secondary" },
+  { grade: "ประถมศึกษาปีที่ 3", subject: "วิทยาศาสตร์", topics: "โครงสร้างโลก ภูเขาไฟ ระบบสุริยะ", color: "from-amber-50 to-orange-50", border: "border-accent/30", badge: "bg-accent/20 text-accent-foreground" },
+];
+
+const kitContents = [
+  { icon: Box, label: "AR Marker Cube (PDF)" },
+  { icon: Layers, label: "Flash Cards" },
+  { icon: BookOpen, label: "คู่มือการใช้งาน" },
+  { icon: FileDown, label: "แผนการจัดการเรียนรู้" },
+  { icon: Smartphone, label: "QR Code ดาวน์โหลดแอป" },
 ];
 
 const Download = () => (
-  <section id="download" className="py-20 lg:py-28 bg-gradient-soft">
+  <section id="download" className="py-20 lg:py-28">
     <div className="container">
       <div className="max-w-3xl mx-auto text-center mb-14">
-        <p className="text-sm font-semibold text-primary uppercase tracking-wider">Learning Kit Download</p>
-        <h2 className="mt-3 text-3xl lg:text-5xl font-bold">Free kits for every classroom</h2>
-        <p className="mt-5 text-lg text-muted-foreground">Choose a grade, download the PDF, install the app, follow the guide.</p>
+        <p className="text-sm font-semibold text-primary uppercase tracking-wider">ดาวน์โหลดชุดสื่อ (Printable Kit)</p>
+        <h2 className="mt-3 text-3xl lg:text-5xl font-bold">ชุดสื่อพร้อมใช้สำหรับครู</h2>
+        <p className="mt-5 text-lg text-muted-foreground">เลือกระดับชั้นและรายวิชา ดาวน์โหลด พิมพ์ และนำไปสอนได้ทันที</p>
       </div>
+
+      {/* Kit contents */}
+      <div className="bg-gradient-soft rounded-2xl p-6 lg:p-8 border border-border/60 mb-10">
+        <h3 className="font-bold text-center mb-5">ภายในชุด Printable Kit ประกอบด้วย</h3>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          {kitContents.map((k, i) => (
+            <div key={i} className="bg-white rounded-xl p-4 text-center shadow-soft">
+              <div className="h-10 w-10 mx-auto rounded-lg bg-primary/10 grid place-items-center text-primary mb-2">
+                <k.icon className="h-5 w-5" />
+              </div>
+              <div className="text-xs font-semibold">{k.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="grid md:grid-cols-3 gap-6">
         {kits.map((k, i) => (
           <div key={i} className={`bg-gradient-to-br ${k.color} rounded-2xl p-7 border ${k.border} shadow-soft hover:shadow-elegant hover:-translate-y-1 transition-smooth`}>
@@ -23,13 +47,13 @@ const Download = () => (
             <p className="mt-2 text-muted-foreground text-sm">{k.topics}</p>
             <div className="mt-6 space-y-2">
               <Button variant="hero" size="sm" className="w-full justify-start">
-                <FileDown /> Download PDF
+                <FileDown /> ดาวน์โหลด PDF
               </Button>
               <Button variant="soft" size="sm" className="w-full justify-start">
-                <Smartphone /> Get the App
+                <Smartphone /> ดาวน์โหลดแอป
               </Button>
               <Button variant="ghost" size="sm" className="w-full justify-start">
-                <BookOpen /> Teacher's Guide
+                <BookOpen /> คู่มือครู
               </Button>
             </div>
           </div>

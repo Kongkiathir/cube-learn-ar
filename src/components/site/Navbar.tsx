@@ -3,13 +3,14 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#features", label: "Features" },
-  { href: "#demo", label: "Demo" },
-  { href: "#download", label: "Download" },
-  { href: "#how", label: "How it works" },
-  { href: "#impact", label: "Impact" },
-  { href: "#contact", label: "Contact" },
+  { href: "#about", label: "เกี่ยวกับโครงการ" },
+  { href: "#features", label: "จุดเด่น" },
+  { href: "#scope", label: "ขอบเขต" },
+  { href: "#demo", label: "ตัวอย่าง" },
+  { href: "#download", label: "ดาวน์โหลด" },
+  { href: "#how", label: "วิธีใช้งาน" },
+  { href: "#impact", label: "ผลที่คาดว่าจะได้รับ" },
+  { href: "#contact", label: "ติดต่อ" },
 ];
 
 const Navbar = () => {
@@ -23,24 +24,24 @@ const Navbar = () => {
           </span>
           <span>CU-AI</span>
         </a>
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-6">
           {links.map((l) => (
             <a key={l.href} href={l.href} className="text-sm font-medium text-muted-foreground hover:text-primary transition-smooth">
               {l.label}
             </a>
           ))}
         </div>
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button variant="hero" size="sm" asChild>
-            <a href="#download">Get Kit</a>
+            <a href="#download">ดาวน์โหลดชุดสื่อ</a>
           </Button>
         </div>
-        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X /> : <Menu />}
         </button>
       </nav>
       {open && (
-        <div className="md:hidden border-t border-border bg-background">
+        <div className="lg:hidden border-t border-border bg-background">
           <div className="container py-4 flex flex-col gap-3">
             {links.map((l) => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-sm font-medium py-2">
@@ -48,7 +49,7 @@ const Navbar = () => {
               </a>
             ))}
             <Button variant="hero" size="sm" asChild>
-              <a href="#download">Get Kit</a>
+              <a href="#download">ดาวน์โหลดชุดสื่อ</a>
             </Button>
           </div>
         </div>

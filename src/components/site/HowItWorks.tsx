@@ -1,19 +1,19 @@
 import { Download, Printer, Box, ScanLine, Lightbulb } from "lucide-react";
 
 const steps = [
-  { icon: Download, title: "Download", desc: "Get the free PDF kit and install the AR app." },
-  { icon: Printer, title: "Print", desc: "Print the cube and flashcards on A4 paper." },
-  { icon: Box, title: "Fold Cube", desc: "Cut and fold the paper into a cube marker." },
-  { icon: ScanLine, title: "Scan", desc: "Open the app and point at the cube." },
-  { icon: Lightbulb, title: "Learn", desc: "Explore 3D models and learn interactively." },
+  { icon: Download, title: "ดาวน์โหลด", desc: "รับไฟล์ PDF และติดตั้งแอป AR" },
+  { icon: Printer, title: "พิมพ์", desc: "พิมพ์ Cube และ Flash Cards บนกระดาษ A4" },
+  { icon: Box, title: "พับลูกบาศก์", desc: "ตัดและพับกระดาษเป็น AR Cube" },
+  { icon: ScanLine, title: "สแกน", desc: "เปิดแอปและสแกนที่ Marker" },
+  { icon: Lightbulb, title: "เรียนรู้", desc: "สำรวจโมเดล 3 มิติแบบโต้ตอบ" },
 ];
 
 const HowItWorks = () => (
-  <section id="how" className="py-20 lg:py-28">
+  <section id="how" className="py-20 lg:py-28 bg-gradient-soft">
     <div className="container">
       <div className="max-w-3xl mx-auto text-center mb-14">
-        <p className="text-sm font-semibold text-primary uppercase tracking-wider">How It Works</p>
-        <h2 className="mt-3 text-3xl lg:text-5xl font-bold">From paper to AR in 5 steps</h2>
+        <p className="text-sm font-semibold text-primary uppercase tracking-wider">วิธีใช้งาน</p>
+        <h2 className="mt-3 text-3xl lg:text-5xl font-bold">จากกระดาษสู่ AR ใน 5 ขั้นตอน</h2>
       </div>
       <div className="relative grid grid-cols-2 md:grid-cols-5 gap-6">
         {steps.map((s, i) => (
