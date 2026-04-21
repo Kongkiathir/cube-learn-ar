@@ -50,7 +50,7 @@ export async function trackEvent(
       os,
       referrer: document.referrer || null,
       user_agent: navigator.userAgent,
-    });
+    }]);
   } catch (e) {
     console.warn("analytics failed", e);
   }
