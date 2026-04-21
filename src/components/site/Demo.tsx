@@ -1,5 +1,7 @@
 import { Play, Subtitles } from "lucide-react";
 import { useRef, useState } from "react";
+import demo1 from "@/assets/demo-1.mov";
+import demo2 from "@/assets/demo-2.mov";
 
 type Video = {
   title: string;
@@ -12,22 +14,15 @@ type Video = {
 const videos: Video[] = [
   {
     title: "ตัวอย่างห้องเรียนจริง",
-    desc: "นักเรียน ป.2 ใช้ AR Cube เรียนรู้โครงสร้างโลก",
+    desc: "นักเรียนใช้ AR สำรวจโครงสร้างโลกและภูเขาไฟแบบ 3 มิติ",
     caption: "คำบรรยายภาษาไทย (Thai captions)",
-    // Placeholder source — replace with your own MP4 URL
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    src: demo1,
   },
   {
-    title: "การปะทุของภูเขาไฟ",
-    desc: "นักเรียนสำรวจโมเดลภูเขาไฟ 3 มิติผ่าน Marker",
+    title: "การโต้ตอบกับโมเดล AR",
+    desc: "สแกน Marker เพื่อดูโมเดลและหมุนสำรวจรอบทิศทาง",
     caption: "คำบรรยายภาษาไทย (Thai captions)",
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-  },
-  {
-    title: "Flash Cards ภาษาไทย",
-    desc: "บัตรคำ AR แสดงภาพและเสียงประกอบ",
-    caption: "คำบรรยายภาษาไทย (Thai captions)",
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    src: demo2,
   },
 ];
 
@@ -95,7 +90,7 @@ const Demo = () => (
           ดูตัวอย่างการสแกน การโต้ตอบ และการใช้งานในห้องเรียนจริง — พร้อมรองรับคำบรรยายภาษาไทย
         </p>
       </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
         {videos.map((v, i) => (
           <VideoCard key={i} video={v} index={i} />
         ))}
