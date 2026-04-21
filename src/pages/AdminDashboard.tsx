@@ -56,8 +56,17 @@ const AdminDashboard = () => {
   const [busy, setBusy] = useState(true);
 
   useEffect(() => {
-    if (!loading && (!session || !isAdmin)) navigate("/admin/login", { replace: true });
-  }, [loading, session, isAdmin, navigate]);
+    if (!loading && (!session || !isAdmin)) {
+      import("@/lib/analytics").then(({ trackEvent }) =>
+        trackEvent("admin_access_denied", {
+          reason: !session ? "no_session" : "not_admin",
+          attempted_user_id: user?.id ?? null,
+          attempted_email: user?.email ?? null,
+        }, "/admin/dashboard")
+      );
+      navigate("/admin/login", { replace: true });
+    }
+  }, [loading, session, isAdmin, navigate, user]);
 
   const load = async () => {
     setBusy(true);
