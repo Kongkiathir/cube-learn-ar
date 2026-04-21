@@ -302,6 +302,49 @@ const AdminDashboard = () => {
             </Card>
           </TabsContent>
 
+          <TabsContent value="logins" className="mt-4">
+            <Card className="p-0 overflow-hidden">
+              <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
+                <table className="w-full text-sm">
+                  <thead className="bg-muted/50 sticky top-0">
+                    <tr className="text-left">
+                      <th className="p-3">เวลา</th>
+                      <th className="p-3">อีเมล</th>
+                      <th className="p-3">Role ขณะนั้น</th>
+                      <th className="p-3">IP</th>
+                      <th className="p-3">อุปกรณ์ / OS / Browser</th>
+                      <th className="p-3">User Agent</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {events.filter((e) => e.event_type === "admin_login").slice(0, 200).map((e) => {
+                      const d = e.details as Record<string, unknown>;
+                      return (
+                        <tr key={e.id} className="border-t border-border">
+                          <td className="p-3 whitespace-nowrap text-muted-foreground">{new Date(e.created_at).toLocaleString("th-TH")}</td>
+                          <td className="p-3 font-medium">{String(d?.email ?? "-")}</td>
+                          <td className="p-3">
+                            {d?.is_admin
+                              ? <Badge className="bg-green-600 hover:bg-green-600">admin ✓</Badge>
+                              : <Badge variant="destructive">no role</Badge>}
+                          </td>
+                          <td className="p-3 font-mono text-xs">{String(d?.ip ?? "-")}</td>
+                          <td className="p-3 text-muted-foreground capitalize">{e.device_type} · {e.os} · {e.browser}</td>
+                          <td className="p-3 text-xs text-muted-foreground max-w-xs truncate" title={e.user_agent ?? ""}>
+                            <code>{e.user_agent ?? "-"}</code>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    {events.filter((e) => e.event_type === "admin_login").length === 0 && (
+                      <tr><td colSpan={6} className="p-8 text-center text-muted-foreground">ยังไม่มีประวัติล็อกอิน — ออกแล้วล็อกอินใหม่อีกครั้งเพื่อบันทึก</td></tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          </TabsContent>
+
           <TabsContent value="events" className="mt-4">
             <Card className="p-0 overflow-hidden">
               <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
