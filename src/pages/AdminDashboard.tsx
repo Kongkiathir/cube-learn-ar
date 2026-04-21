@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, Mail, Eye, Download, Send, Activity, Trash2 } from "lucide-react";
+import { LogOut, Mail, Eye, Download, Send, Activity, Trash2, Shield, UserPlus } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
 interface Submission {
@@ -54,6 +55,27 @@ const AdminDashboard = () => {
   const [subs, setSubs] = useState<Submission[]>([]);
   const [events, setEvents] = useState<AnalyticsEvent[]>([]);
   const [busy, setBusy] = useState(true);
+  const [grantEmail, setGrantEmail] = useState("");
+  const [granting, setGranting] = useState(false);
+
+  const grantAdmin = async () => {
+    const email = grantEmail.trim();
+    if (!email) return;
+    setGranting(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("assign-admin-role", {
+        body: { email },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      toast.success("กำหนดสิทธิ์ admin สำเร็จ", { description: email });
+      setGrantEmail("");
+    } catch (e) {
+      toast.error("ไม่สำเร็จ", { description: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setGranting(false);
+    }
+  };
 
   useEffect(() => {
     if (!loading && (!session || !isAdmin)) {
@@ -152,6 +174,33 @@ const AdminDashboard = () => {
       </header>
 
       <main className="container py-8 space-y-6">
+        <Card className="p-5">
+          <div className="flex items-start gap-3 mb-4">
+            <div className="h-10 w-10 rounded-xl bg-primary/10 grid place-items-center text-primary shrink-0">
+              <Shield className="h-5 w-5" />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-bold">กำหนดสิทธิ์ Admin</h3>
+              <p className="text-xs text-muted-foreground">
+                ผู้ใช้ต้องสมัครสมาชิกผ่าน <code>/admin/login</code> ก่อน จากนั้นกรอกอีเมลแล้วกดปุ่มเพื่อให้สิทธิ์ admin (กดซ้ำได้ปลอดภัย)
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Input
+              type="email"
+              placeholder="email@example.com"
+              value={grantEmail}
+              onChange={(e) => setGrantEmail(e.target.value)}
+              disabled={granting}
+            />
+            <Button onClick={grantAdmin} disabled={granting || !grantEmail.trim()}>
+              <UserPlus className="h-4 w-4 mr-1.5" />
+              {granting ? "กำลังกำหนด..." : "กำหนดเป็น Admin"}
+            </Button>
+          </div>
+        </Card>
+
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           <StatCard icon={Eye} label="Page Views" value={stats.pageViews} />
           <StatCard icon={Activity} label="Sessions" value={stats.sessions} />
