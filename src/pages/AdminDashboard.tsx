@@ -214,6 +214,7 @@ const AdminDashboard = () => {
           <TabsList>
             <TabsTrigger value="contacts">ข้อความติดต่อ ({subs.length})</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="logins">ประวัติล็อกอิน</TabsTrigger>
             <TabsTrigger value="events">Events ล่าสุด</TabsTrigger>
           </TabsList>
 
