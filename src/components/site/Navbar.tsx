@@ -8,6 +8,7 @@ const links = [
   { href: "#scope", label: "ขอบเขต" },
   { href: "#demo", label: "ตัวอย่าง" },
   { href: "#download", label: "ดาวน์โหลด" },
+  { href: "#proposal", label: "Proposal" },
   { href: "#how", label: "วิธีใช้งาน" },
   { href: "#impact", label: "ผลที่คาดว่าจะได้รับ" },
   { href: "#contact", label: "ติดต่อ" },

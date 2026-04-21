@@ -8,6 +8,7 @@ import Download from "@/components/site/Download";
 import HowItWorks from "@/components/site/HowItWorks";
 import Impact from "@/components/site/Impact";
 import QRDownload from "@/components/site/QRDownload";
+import Proposal from "@/components/site/Proposal";
 import Contact from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
 
@@ -25,6 +26,7 @@ const Index = () => {
         <HowItWorks />
         <Impact />
         <QRDownload />
+        <Proposal />
         <Contact />
       </main>
       <Footer />
