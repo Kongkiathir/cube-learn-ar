@@ -7,6 +7,7 @@ const links = [
   { href: "#features", label: "จุดเด่น" },
   { href: "#scope", label: "ขอบเขต" },
   { href: "#demo", label: "ตัวอย่าง" },
+  { href: "#gallery", label: "ห้องเรียนจริง" },
   { href: "#download", label: "ดาวน์โหลด" },
   { href: "#proposal", label: "Proposal" },
   { href: "#how", label: "วิธีใช้งาน" },
