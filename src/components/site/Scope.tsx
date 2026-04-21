@@ -41,7 +41,7 @@ const Scope = () => (
             </div>
             <div>
               <div className="text-4xl font-extrabold">3 บทเรียน</div>
-              <p className="mt-2 text-primary-foreground/90">ต่อ 1 ระดับชั้น / 1 รายวิชา</p>
+              <p className="mt-2 text-primary-foreground/90">ต่อ 1 ระดับชั้น / 2 รายวิชา</p>
             </div>
           </div>
           <div className="flex items-start gap-4">
