@@ -13,15 +13,15 @@ const proposalBlocks = [
     icon: Target,
     title: "Expected Outcomes",
     desc: "Quality AR media, classroom-ready lesson plans, increased engagement, scalable to schools nationwide.",
-    tone: "from-rose-50 to-pink-50",
+    tone: "from-rose-50 to-pink-100",
     color: "text-secondary",
   },
   {
     icon: Package,
     title: "Printable Kit Details",
     desc: "AR Marker Cube, Flash Cards, Teacher's Manual, Lesson Plans, and App QR Code — all in one PDF.",
-    tone: "from-orange-50 to-pink-50",
-    color: "text-accent-foreground",
+    tone: "from-fuchsia-50 to-pink-50",
+    color: "text-primary",
   },
 ];
 
