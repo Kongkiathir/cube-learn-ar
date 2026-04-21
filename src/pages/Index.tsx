@@ -4,6 +4,7 @@ import About from "@/components/site/About";
 import Features from "@/components/site/Features";
 import Scope from "@/components/site/Scope";
 import Demo from "@/components/site/Demo";
+import Gallery from "@/components/site/Gallery";
 import Download from "@/components/site/Download";
 import HowItWorks from "@/components/site/HowItWorks";
 import Impact from "@/components/site/Impact";
@@ -22,6 +23,7 @@ const Index = () => {
         <Features />
         <Scope />
         <Demo />
+        <Gallery />
         <Download />
         <HowItWorks />
         <Impact />
