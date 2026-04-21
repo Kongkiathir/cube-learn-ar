@@ -13,18 +13,18 @@
     --popover: 0 0% 100%;
     --popover-foreground: 340 35% 16%;
 
-    --primary: 335 78% 56%;
+    --primary: 335 78% 44%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 340 92% 78%;
 
-    --secondary: 345 70% 72%;
+    --secondary: 345 72% 38%;
     --secondary-foreground: 0 0% 100%;
 
     --accent: 340 90% 88%;
-    --accent-foreground: 335 60% 30%;
+    --accent-foreground: 335 60% 24%;
 
     --muted: 345 45% 97%;
-    --muted-foreground: 340 14% 50%;
+    --muted-foreground: 340 18% 40%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
