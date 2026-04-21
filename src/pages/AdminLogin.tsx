@@ -99,9 +99,34 @@ const AdminLogin = () => {
           {mode === "signin" ? "ยังไม่มีบัญชี? สมัครสมาชิก" : "มีบัญชีแล้ว? เข้าสู่ระบบ"}
         </button>
 
-        {session && !isAdmin && (
-          <div className="mt-6 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
-            บัญชีนี้ยังไม่ได้รับสิทธิ์ admin กรุณาติดต่อผู้ดูแลเพื่อเปิดสิทธิ์
+        {session && !isAdmin && !loading && (
+          <div className="mt-6 p-4 rounded-lg bg-destructive/10 border border-destructive/30 text-destructive text-sm space-y-2">
+            <div className="flex items-start gap-2">
+              <Lock className="h-4 w-4 mt-0.5 shrink-0" />
+              <div className="space-y-1">
+                <p className="font-semibold">เข้าสู่ระบบสำเร็จ แต่บัญชีนี้ยังไม่มีสิทธิ์ admin</p>
+                <p className="text-destructive/80">
+                  อีเมล <span className="font-mono">{session.user.email}</span> ยังไม่ได้รับการกำหนด role
+                  <span className="font-semibold"> "admin"</span> ในฐานข้อมูล จึงไม่สามารถเข้าถึงแดชบอร์ดได้
+                </p>
+                <p className="text-destructive/80">กรุณาแจ้งผู้ดูแลระบบเพื่อเปิดสิทธิ์ให้บัญชีนี้</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-2">
+              <a
+                href="/admin/debug"
+                className="inline-flex items-center px-3 py-1.5 rounded-md bg-destructive text-destructive-foreground text-xs font-semibold hover:bg-destructive/90"
+              >
+                ตรวจสอบสถานะ →
+              </a>
+              <button
+                type="button"
+                onClick={() => supabase.auth.signOut()}
+                className="inline-flex items-center px-3 py-1.5 rounded-md border border-destructive/40 text-xs font-semibold hover:bg-destructive/10"
+              >
+                ออกจากระบบ
+              </button>
+            </div>
           </div>
         )}
       </div>
