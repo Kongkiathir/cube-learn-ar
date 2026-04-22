@@ -9,6 +9,7 @@ import arVolcanoAsh from "@/assets/ar-volcano-ash.jpg";
 import arVolcanoVent from "@/assets/ar-volcano-vent.jpg";
 import arVolcanoAngle from "@/assets/ar-volcano-angle.jpg";
 import arVolcanoTop from "@/assets/ar-volcano-top.jpg";
+import classroomActiveLearning from "@/assets/classroom-active-learning.jpg";
 
 type Photo = {
   caption: string;
@@ -27,7 +28,7 @@ const photos: Photo[] = [
   { caption: "มุมเฉียงของแบบจำลองภูเขาไฟพร้อมเถ้าภูเขาไฟ (Ash)", alt: "AR ภูเขาไฟมุมเฉียง", src: arVolcanoAsh },
   { caption: "มองจากด้านบน — ปากปล่องภูเขาไฟและพื้นดินโดยรอบ", alt: "AR ภูเขาไฟมุมบน", src: arVolcanoAngle },
   { caption: "ภาพรวมการปะทุ — เถ้าและควันลอยตัวเหนือเกาะภูเขาไฟ", alt: "AR ภูเขาไฟภาพรวม", src: arVolcanoTop },
-  { caption: "บรรยากาศห้องเรียน Active Learning", alt: "บรรยากาศห้องเรียน" },
+  { caption: "บรรยากาศห้องเรียน Active Learning", alt: "บรรยากาศห้องเรียน Active Learning สาธิตจุฬาฯ ประถม", src: classroomActiveLearning },
 ];
 
 const Gallery = () => (
