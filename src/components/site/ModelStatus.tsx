@@ -94,7 +94,17 @@ const ModelStatus = () => {
   const resolve = (subject: string, grade: string, lesson: string, i: number, base: string): StatusKey =>
     overrides[keyOf(subject, grade, lesson, i)] ?? (base === "ok" ? "passed" : "pending");
 
-  const rows = modelData.filter((d) => d.subject === subject);
+  const q = query.trim().toLowerCase();
+  const rows = modelData.filter(
+    (d) =>
+      d.subject === subject &&
+      (gradeFilter === "ทั้งหมด" || d.grade === gradeFilter) &&
+      (q === "" ||
+        d.lessons.some((l) =>
+          l.title.toLowerCase().includes(q) ||
+          l.items.some((it) => it.type.toLowerCase().includes(q) || (it.note ?? "").toLowerCase().includes(q))
+        ))
+  );
 
   const counts = useMemo(() => {
     const c: Record<StatusKey, number> = { pending: 0, passed: 0, failed: 0, revising: 0 };
