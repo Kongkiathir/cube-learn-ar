@@ -258,10 +258,39 @@ const ModelStatus = () => {
                               </td>
                             )}
                             <td className="p-3">{it.type}</td>
-                            <td className="p-3">
+                            <td className="p-3 align-top">
                               <StatusBadge status={current} />
+                              <div className="mt-2 flex flex-wrap items-center gap-2">
+                                <Input
+                                  value={codes[k] ?? ""}
+                                  onChange={(e) =>
+                                    setCodes((p) => ({ ...p, [k]: e.target.value.slice(0, 4) }))
+                                  }
+                                  maxLength={4}
+                                  inputMode="numeric"
+                                  placeholder="รหัสลับ"
+                                  aria-label={`รหัสลับสำหรับ ${it.type} ในบทเรียน ${lesson.title}`}
+                                  className="h-8 w-24 text-center tracking-widest"
+                                />
+                                <Button
+                                  size="sm"
+                                  disabled={(codes[k] ?? "") !== SECRET}
+                                  onClick={() => setStatus(k, "passed")}
+                                  className="h-8 bg-green-600 text-white hover:bg-green-700"
+                                >
+                                  ผ่าน
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="destructive"
+                                  disabled={(codes[k] ?? "") !== SECRET}
+                                  onClick={() => setStatus(k, "failed")}
+                                  className="h-8"
+                                >
+                                  ไม่ผ่าน
+                                </Button>
+                              </div>
                             </td>
-                            <td className="p-3 text-muted-foreground">{it.note ?? "-"}</td>
                             <td className="p-3 align-top">
                               {comments[k] ? (
                                 <p className="whitespace-pre-wrap text-foreground">{comments[k]}</p>
