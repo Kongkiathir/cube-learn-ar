@@ -131,15 +131,20 @@ const ModelStatus = () => {
     overrides[keyOf(subject, grade, lesson, i)] ?? (base === "ok" ? "passed" : "pending");
 
   const q = query.trim().toLowerCase();
+  const matchLesson = (subj: string, grade: string, l: { title: string; items: { type: string; note?: string | null }[] }) =>
+    q === "" ||
+    l.title.toLowerCase().includes(q) ||
+    l.items.some(
+      (it, i) =>
+        it.type.toLowerCase().includes(q) ||
+        (it.note ?? "").toLowerCase().includes(q) ||
+        (comments[keyOf(subj, grade, l.title, i)] ?? "").toLowerCase().includes(q)
+    );
   const rows = modelData.filter(
     (d) =>
       d.subject === subject &&
       (gradeFilter === "ทั้งหมด" || d.grade === gradeFilter) &&
-      (q === "" ||
-        d.lessons.some((l) =>
-          l.title.toLowerCase().includes(q) ||
-          l.items.some((it) => it.type.toLowerCase().includes(q) || (it.note ?? "").toLowerCase().includes(q))
-        ))
+      d.lessons.some((l) => matchLesson(d.subject, d.grade, l))
   );
 
   const counts = useMemo(() => {
