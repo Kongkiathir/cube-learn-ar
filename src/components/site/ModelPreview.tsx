@@ -197,7 +197,7 @@ export const ModelPreview = ({ open, onClose, type, title, url }: ModelPreviewPr
           <div className="flex items-center gap-2 min-w-0">
             <Icon className={`h-5 w-5 shrink-0 ${meta.color}`} />
             <h3 className="font-semibold truncate">{title}</h3>
-            <Badge color>{type}</Badge>
+            <Badge color>{itemType}</Badge>
           </div>
           <button
             onClick={onClose}
