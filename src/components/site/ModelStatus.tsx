@@ -117,6 +117,7 @@ const ModelStatus = () => {
     });
     toast.success(value ? "บันทึกหมายเหตุผู้ตรวจแล้ว" : "ลบหมายเหตุผู้ตรวจแล้ว");
     setEditing(null);
+    setCommentCode("");
   };
 
 
