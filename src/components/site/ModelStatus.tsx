@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +15,7 @@ import { toast } from "sonner";
 import { modelData } from "@/data/modelStatus";
 
 const subjects = ["ภาษาไทย", "วิทยาศาสตร์"] as const;
+const grades = ["ป.1", "ป.2", "ป.3"] as const;
 
 type StatusKey = "pending" | "passed" | "failed" | "revising";
 
