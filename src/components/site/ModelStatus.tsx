@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search, Eye, MessageSquarePlus } from "lucide-react";
-import { ModelPreview } from "@/components/site/ModelPreview";
+import { CheckCircle2, Clock, Boxes, XCircle, Wrench, Search, MessageSquarePlus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,14 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { modelData } from "@/data/modelStatus";
 
@@ -79,7 +70,6 @@ const ModelStatus = () => {
   const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
   const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
-  const [preview, setPreview] = useState<{ type: string; title: string; url: string | null } | null>(null);
   const [comments, setComments] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
   const [draft, setDraft] = useState("");
@@ -94,19 +84,6 @@ const ModelStatus = () => {
       /* ignore */
     }
   }, []);
-
-  const setStatus = (k: string, value: StatusKey) => {
-    setOverrides((prev) => {
-      const next = { ...prev, [k]: value };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-    toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
-  };
 
   const saveComment = () => {
     if (!editing) return;
@@ -251,9 +228,6 @@ const ModelStatus = () => {
                       <th scope="col" className="p-3 w-44">สถานะ</th>
                       <th scope="col" className="p-3 w-36">หมายเหตุ</th>
                       <th scope="col" className="p-3 w-56">หมายเหตุผู้ตรวจ</th>
-                      <th scope="col" className="p-3 w-28">พรีวิว 3D</th>
-                      <th scope="col" className="p-3 w-20">ไฟล์</th>
-                      <th scope="col" className="p-3 w-36">อัปเดต</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -293,55 +267,6 @@ const ModelStatus = () => {
                                 {comments[k] ? "แก้ไขหมายเหตุ" : "เพิ่มหมายเหตุ"}
                               </Button>
                             </td>
-                            <td className="p-3">
-                              <Button
-                                variant="secondary"
-                                size="sm"
-                                aria-label={`พรีวิว 3 มิติ ${it.type} ในบทเรียน ${lesson.title}`}
-                                onClick={() => setPreview({ type: it.type, title: lesson.title, url: it.url })}
-                              >
-                                <Eye className="h-3.5 w-3.5 mr-1.5" />
-                                พรีวิว
-                              </Button>
-                            </td>
-                            <td className="p-3">
-                              {it.url ? (
-                                <a
-                                  href={it.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-primary hover:underline"
-                                >
-                                  เปิด <ExternalLink className="h-3.5 w-3.5" />
-                                </a>
-                              ) : (
-                                <span className="text-muted-foreground">-</span>
-                              )}
-                            </td>
-                            <td className="p-3">
-                              <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                  <Button variant="outline" size="sm" aria-label={`อัปเดตสถานะของ ${it.type} ในบทเรียน ${lesson.title}`}>
-                                    <Pencil className="h-3.5 w-3.5 mr-1.5" />
-                                    อัปเดตสถานะ
-                                  </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
-                                  <DropdownMenuLabel>เลือกสถานะใหม่</DropdownMenuLabel>
-                                  <DropdownMenuSeparator />
-                                  {(Object.keys(STATUS) as StatusKey[]).map((s) => {
-                                    const Icon = STATUS[s].icon;
-                                    return (
-                                      <DropdownMenuItem key={s} onClick={() => setStatus(k, s)}>
-                                        <Icon className="h-4 w-4 mr-2" />
-                                        {STATUS[s].label}
-                                        {current === s && <span className="ml-auto text-xs text-muted-foreground">ปัจจุบัน</span>}
-                                      </DropdownMenuItem>
-                                    );
-                                  })}
-                                </DropdownMenuContent>
-                              </DropdownMenu>
-                            </td>
                           </tr>
                         );
                       })
@@ -357,16 +282,6 @@ const ModelStatus = () => {
           )}
         </div>
       </div>
-
-      {preview && (
-        <ModelPreview
-          open
-          onClose={() => setPreview(null)}
-          type={preview.type}
-          title={preview.title}
-          url={preview.url}
-        />
-      )}
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent>
