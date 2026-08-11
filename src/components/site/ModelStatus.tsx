@@ -355,7 +355,7 @@ const ModelStatus = () => {
               aria-label="รหัสลับสำหรับบันทึกหมายเหตุผู้ตรวจ"
               className="h-8 w-28 text-center tracking-widest"
             />
-            <span className="text-sm text-muted-foreground">กรอก 2499 เพื่อบันทึก</span>
+            
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditing(null)}>
