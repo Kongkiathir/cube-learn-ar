@@ -155,12 +155,36 @@ const ModelStatus = () => {
           </ul>
         </div>
 
-        <div className="flex justify-center gap-2 mb-8">
-          {subjects.map((s) => (
-            <Button key={s} variant={subject === s ? "default" : "outline"} onClick={() => setSubject(s)}>
-              {s}
-            </Button>
-          ))}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-8 max-w-3xl mx-auto">
+          <div className="flex justify-center gap-2">
+            {subjects.map((s) => (
+              <Button key={s} variant={subject === s ? "default" : "outline"} onClick={() => setSubject(s)}>
+                {s}
+              </Button>
+            ))}
+          </div>
+          <div className="flex justify-center gap-2 flex-wrap">
+            {["ทั้งหมด", ...grades].map((g) => (
+              <Button
+                key={g}
+                size="sm"
+                variant={gradeFilter === g ? "default" : "outline"}
+                onClick={() => setGradeFilter(g)}
+              >
+                {g}
+              </Button>
+            ))}
+          </div>
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="ค้นหาเนื้อหา / ประเภท / หมายเหตุ"
+              className="pl-9 w-full sm:w-72"
+              aria-label="ค้นหาในตาราง Model"
+            />
+          </div>
         </div>
 
         <div className="space-y-8">
