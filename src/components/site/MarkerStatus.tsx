@@ -1,14 +1,42 @@
-import { useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, ClipboardCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CheckCircle2, Clock, ExternalLink, ClipboardCheck, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { markerData } from "@/data/markerStatus";
 
 const subjects = ["ภาษาไทย", "วิทยาศาสตร์"] as const;
+const SECRET = "2499";
+const REVIEW_KEY = "cu-ai-marker-reviews";
+
+type Review = "pass" | "fail";
 
 const MarkerStatus = () => {
   const [subject, setSubject] = useState<(typeof subjects)[number]>("ภาษาไทย");
+  const [codes, setCodes] = useState<Record<string, string>>({});
+  const [reviews, setReviews] = useState<Record<string, Review>>({});
   const rows = markerData.filter((d) => d.subject === subject);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(REVIEW_KEY);
+      if (raw) setReviews(JSON.parse(raw));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const setReview = (key: string, value: Review) => {
+    setReviews((prev) => {
+      const next = { ...prev, [key]: value };
+      try {
+        localStorage.setItem(REVIEW_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  };
 
   const total = markerData.reduce(
     (n, s) => n + s.lessons.reduce((m, l) => m + l.markers.length, 0),
@@ -18,6 +46,7 @@ const MarkerStatus = () => {
     (n, s) => n + s.lessons.reduce((m, l) => m + l.markers.filter((k) => k.status === "ok").length, 0),
     0
   );
+
 
   return (
     <section id="marker-status" className="py-20 lg:py-28 bg-muted/30">
