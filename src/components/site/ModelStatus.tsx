@@ -302,6 +302,16 @@ const ModelStatus = () => {
           )}
         </div>
       </div>
+
+      {preview && (
+        <ModelPreview
+          open
+          onClose={() => setPreview(null)}
+          type={preview.type}
+          title={preview.title}
+          url={preview.url}
+        />
+      )}
     </section>
   );
 };
