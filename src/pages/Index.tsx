@@ -25,6 +25,8 @@ const Index = () => {
         <Features />
         <Scope />
         <MarkerStatus />
+        <ModelStatus />
+
 
         <Demo />
         <Gallery />
