@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search, Eye } from "lucide-react";
+import { ModelPreview } from "@/components/site/ModelPreview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
