@@ -6,10 +6,15 @@ import { Button } from "@/components/ui/button";
 
 type ItemType = "ตัวละคร" | "ฉาก" | "วัตถุประกอบฉาก";
 
+function normalizeType(t: string): ItemType {
+  if (t === "ตัวละคร" || t === "ฉาก" || t === "วัตถุประกอบฉาก") return t;
+  return "วัตถุประกอบฉาก";
+}
+
 interface ModelPreviewProps {
   open: boolean;
   onClose: () => void;
-  type: ItemType;
+  type: string;
   title: string;
   url: string | null;
 }
