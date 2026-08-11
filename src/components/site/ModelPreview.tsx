@@ -170,10 +170,10 @@ export const ModelPreview = ({ open, onClose, type, title, url }: ModelPreviewPr
   const Icon = meta.icon;
 
   const scene = useMemo(() => {
-    if (type === "ตัวละคร") return <Float speed={2} rotationIntensity={0.4} floatIntensity={0.6}><CharacterModel /></Float>;
-    if (type === "ฉาก") return <SceneModel />;
+    if (itemType === "ตัวละคร") return <Float speed={2} rotationIntensity={0.4} floatIntensity={0.6}><CharacterModel /></Float>;
+    if (itemType === "ฉาก") return <SceneModel />;
     return <Float speed={2.5} rotationIntensity={0.8} floatIntensity={0.8}><PropModel /></Float>;
-  }, [type]);
+  }, [itemType]);
 
   if (!open) return null;
 
