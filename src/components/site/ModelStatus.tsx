@@ -65,6 +65,8 @@ const StatusBadge = ({ status }: { status: StatusKey }) => {
 
 const ModelStatus = () => {
   const [subject, setSubject] = useState<(typeof subjects)[number]>("ภาษาไทย");
+  const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
+  const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
 
   useEffect(() => {
