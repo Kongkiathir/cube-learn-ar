@@ -60,6 +60,7 @@ const STATUS: Record<
 };
 
 const STORAGE_KEY = "cu-ai-model-status";
+const COMMENTS_KEY = "cu-ai-model-comments";
 const keyOf = (subject: string, grade: string, lesson: string, i: number) => `${subject}|${grade}|${lesson}|${i}`;
 
 const StatusBadge = ({ status }: { status: StatusKey }) => {
