@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search, Eye, MessageSquarePlus } from "lucide-react";
-import { ModelPreview } from "@/components/site/ModelPreview";
+import { CheckCircle2, Clock, Boxes, XCircle, Wrench, Search, MessageSquarePlus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,14 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { modelData } from "@/data/modelStatus";
 
@@ -79,7 +70,6 @@ const ModelStatus = () => {
   const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
   const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
-  const [preview, setPreview] = useState<{ type: string; title: string; url: string | null } | null>(null);
   const [comments, setComments] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
   const [draft, setDraft] = useState("");
@@ -94,19 +84,6 @@ const ModelStatus = () => {
       /* ignore */
     }
   }, []);
-
-  const setStatus = (k: string, value: StatusKey) => {
-    setOverrides((prev) => {
-      const next = { ...prev, [k]: value };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-    toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
-  };
 
   const saveComment = () => {
     if (!editing) return;
@@ -305,16 +282,6 @@ const ModelStatus = () => {
           )}
         </div>
       </div>
-
-      {preview && (
-        <ModelPreview
-          open
-          onClose={() => setPreview(null)}
-          type={preview.type}
-          title={preview.title}
-          url={preview.url}
-        />
-      )}
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent>
