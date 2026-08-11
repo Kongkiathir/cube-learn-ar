@@ -273,6 +273,26 @@ const ModelStatus = () => {
                               <StatusBadge status={current} />
                             </td>
                             <td className="p-3 text-muted-foreground">{it.note ?? "-"}</td>
+                            <td className="p-3 align-top">
+                              {comments[k] ? (
+                                <p className="whitespace-pre-wrap text-foreground">{comments[k]}</p>
+                              ) : (
+                                <span className="text-muted-foreground">ยังไม่มีหมายเหตุ</span>
+                              )}
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="mt-1 px-2 text-primary"
+                                aria-label={`บันทึกหมายเหตุผู้ตรวจสำหรับ ${it.type} ในบทเรียน ${lesson.title}`}
+                                onClick={() => {
+                                  setDraft(comments[k] ?? "");
+                                  setEditing({ k, label: `${lesson.title} · ${it.type}` });
+                                }}
+                              >
+                                <MessageSquarePlus className="h-3.5 w-3.5 mr-1.5" />
+                                {comments[k] ? "แก้ไขหมายเหตุ" : "เพิ่มหมายเหตุ"}
+                              </Button>
+                            </td>
                             <td className="p-3">
                               <Button
                                 variant="secondary"
