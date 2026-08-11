@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search, Eye } from "lucide-react";
+import { ModelPreview } from "@/components/site/ModelPreview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -68,6 +69,7 @@ const ModelStatus = () => {
   const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
   const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
+  const [preview, setPreview] = useState<{ type: string; title: string; url: string | null } | null>(null);
 
   useEffect(() => {
     try {
@@ -214,6 +216,7 @@ const ModelStatus = () => {
                       <th scope="col" className="p-3 w-40">ประเภท</th>
                       <th scope="col" className="p-3 w-44">สถานะ</th>
                       <th scope="col" className="p-3 w-36">หมายเหตุ</th>
+                      <th scope="col" className="p-3 w-28">พรีวิว 3D</th>
                       <th scope="col" className="p-3 w-20">ไฟล์</th>
                       <th scope="col" className="p-3 w-36">อัปเดต</th>
                     </tr>
@@ -235,6 +238,17 @@ const ModelStatus = () => {
                               <StatusBadge status={current} />
                             </td>
                             <td className="p-3 text-muted-foreground">{it.note ?? "-"}</td>
+                            <td className="p-3">
+                              <Button
+                                variant="secondary"
+                                size="sm"
+                                aria-label={`พรีวิว 3 มิติ ${it.type} ในบทเรียน ${lesson.title}`}
+                                onClick={() => setPreview({ type: it.type, title: lesson.title, url: it.url })}
+                              >
+                                <Eye className="h-3.5 w-3.5 mr-1.5" />
+                                พรีวิว
+                              </Button>
+                            </td>
                             <td className="p-3">
                               {it.url ? (
                                 <a
@@ -288,6 +302,16 @@ const ModelStatus = () => {
           )}
         </div>
       </div>
+
+      {preview && (
+        <ModelPreview
+          open
+          onClose={() => setPreview(null)}
+          type={preview.type}
+          title={preview.title}
+          url={preview.url}
+        />
+      )}
     </section>
   );
 };
