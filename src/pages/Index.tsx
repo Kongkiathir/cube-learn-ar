@@ -23,6 +23,8 @@ const Index = () => {
         <About />
         <Features />
         <Scope />
+        <MarkerStatus />
+
         <Demo />
         <Gallery />
         <Download />
