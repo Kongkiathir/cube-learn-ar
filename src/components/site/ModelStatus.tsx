@@ -281,7 +281,11 @@ const ModelStatus = () => {
                 </table>
               </div>
             </div>
-          ))}
+            );
+          })}
+          {rows.length === 0 && (
+            <p className="text-center text-muted-foreground py-10">ไม่พบรายการที่ตรงกับการค้นหา</p>
+          )}
         </div>
       </div>
     </section>
