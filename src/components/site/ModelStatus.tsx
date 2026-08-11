@@ -230,12 +230,7 @@ const ModelStatus = () => {
 
         <div className="space-y-8">
           {rows.map((row) => {
-            const visibleLessons = row.lessons.filter(
-              (l) =>
-                q === "" ||
-                l.title.toLowerCase().includes(q) ||
-                l.items.some((it) => it.type.toLowerCase().includes(q) || (it.note ?? "").toLowerCase().includes(q))
-            );
+            const visibleLessons = row.lessons.filter((l) => matchLesson(row.subject, row.grade, l));
             if (visibleLessons.length === 0) return null;
             return (
             <div key={row.grade} className="rounded-2xl border border-border/60 bg-card shadow-soft overflow-hidden">
