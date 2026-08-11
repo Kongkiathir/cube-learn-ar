@@ -239,6 +239,17 @@ const ModelStatus = () => {
                             </td>
                             <td className="p-3 text-muted-foreground">{it.note ?? "-"}</td>
                             <td className="p-3">
+                              <Button
+                                variant="secondary"
+                                size="sm"
+                                aria-label={`พรีวิว 3 มิติ ${it.type} ในบทเรียน ${lesson.title}`}
+                                onClick={() => setPreview({ type: it.type, title: lesson.title, url: it.url })}
+                              >
+                                <Eye className="h-3.5 w-3.5 mr-1.5" />
+                                พรีวิว
+                              </Button>
+                            </td>
+                            <td className="p-3">
                               {it.url ? (
                                 <a
                                   href={it.url}
