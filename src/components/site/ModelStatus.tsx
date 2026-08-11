@@ -216,6 +216,7 @@ const ModelStatus = () => {
                       <th scope="col" className="p-3 w-40">ประเภท</th>
                       <th scope="col" className="p-3 w-44">สถานะ</th>
                       <th scope="col" className="p-3 w-36">หมายเหตุ</th>
+                      <th scope="col" className="p-3 w-28">พรีวิว 3D</th>
                       <th scope="col" className="p-3 w-20">ไฟล์</th>
                       <th scope="col" className="p-3 w-36">อัปเดต</th>
                     </tr>
