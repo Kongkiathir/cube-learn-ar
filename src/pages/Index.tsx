@@ -4,6 +4,7 @@ import About from "@/components/site/About";
 import Features from "@/components/site/Features";
 import Scope from "@/components/site/Scope";
 import MarkerStatus from "@/components/site/MarkerStatus";
+import ModelStatus from "@/components/site/ModelStatus";
 import Demo from "@/components/site/Demo";
 import Gallery from "@/components/site/Gallery";
 import Download from "@/components/site/Download";
