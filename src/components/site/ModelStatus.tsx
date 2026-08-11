@@ -52,6 +52,7 @@ const STATUS: Record<
 
 const STORAGE_KEY = "cu-ai-model-status";
 const COMMENTS_KEY = "cu-ai-model-comments";
+const SECRET = "2499";
 const keyOf = (subject: string, grade: string, lesson: string, i: number) => `${subject}|${grade}|${lesson}|${i}`;
 
 const StatusBadge = ({ status }: { status: StatusKey }) => {
@@ -70,6 +71,7 @@ const ModelStatus = () => {
   const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
   const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
+  const [codes, setCodes] = useState<Record<string, string>>({});
   const [comments, setComments] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
   const [draft, setDraft] = useState("");
@@ -84,6 +86,19 @@ const ModelStatus = () => {
       /* ignore */
     }
   }, []);
+
+  const setStatus = (k: string, value: StatusKey) => {
+    setOverrides((prev) => {
+      const next = { ...prev, [k]: value };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+    toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
+  };
 
   const saveComment = () => {
     if (!editing) return;
@@ -226,7 +241,7 @@ const ModelStatus = () => {
                       <th scope="col" className="p-3">เนื้อหา</th>
                       <th scope="col" className="p-3 w-40">ประเภท</th>
                       <th scope="col" className="p-3 w-44">สถานะ</th>
-                      <th scope="col" className="p-3 w-36">หมายเหตุ</th>
+                      <th scope="col" className="p-3 w-56">รหัสลับ</th>
                       <th scope="col" className="p-3 w-56">หมายเหตุผู้ตรวจ</th>
                     </tr>
                   </thead>
@@ -243,10 +258,39 @@ const ModelStatus = () => {
                               </td>
                             )}
                             <td className="p-3">{it.type}</td>
-                            <td className="p-3">
+                            <td className="p-3 align-top">
                               <StatusBadge status={current} />
+                              <div className="mt-2 flex flex-wrap items-center gap-2">
+                                <Input
+                                  value={codes[k] ?? ""}
+                                  onChange={(e) =>
+                                    setCodes((p) => ({ ...p, [k]: e.target.value.slice(0, 4) }))
+                                  }
+                                  maxLength={4}
+                                  inputMode="numeric"
+                                  placeholder="รหัสลับ"
+                                  aria-label={`รหัสลับสำหรับ ${it.type} ในบทเรียน ${lesson.title}`}
+                                  className="h-8 w-24 text-center tracking-widest"
+                                />
+                                <Button
+                                  size="sm"
+                                  disabled={(codes[k] ?? "") !== SECRET}
+                                  onClick={() => setStatus(k, "passed")}
+                                  className="h-8 bg-green-600 text-white hover:bg-green-700"
+                                >
+                                  ผ่าน
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="destructive"
+                                  disabled={(codes[k] ?? "") !== SECRET}
+                                  onClick={() => setStatus(k, "failed")}
+                                  className="h-8"
+                                >
+                                  ไม่ผ่าน
+                                </Button>
+                              </div>
                             </td>
-                            <td className="p-3 text-muted-foreground">{it.note ?? "-"}</td>
                             <td className="p-3 align-top">
                               {comments[k] ? (
                                 <p className="whitespace-pre-wrap text-foreground">{comments[k]}</p>
