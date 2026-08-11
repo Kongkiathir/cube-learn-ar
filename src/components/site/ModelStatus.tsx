@@ -80,11 +80,16 @@ const ModelStatus = () => {
   const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
   const [preview, setPreview] = useState<{ type: string; title: string; url: string | null } | null>(null);
+  const [comments, setComments] = useState<Record<string, string>>({});
+  const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
+  const [draft, setDraft] = useState("");
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) setOverrides(JSON.parse(raw));
+      const rawC = localStorage.getItem(COMMENTS_KEY);
+      if (rawC) setComments(JSON.parse(rawC));
     } catch {
       /* ignore */
     }
@@ -102,6 +107,25 @@ const ModelStatus = () => {
     });
     toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
   };
+
+  const saveComment = () => {
+    if (!editing) return;
+    const value = draft.trim();
+    setComments((prev) => {
+      const next = { ...prev };
+      if (value) next[editing.k] = value;
+      else delete next[editing.k];
+      try {
+        localStorage.setItem(COMMENTS_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+    toast.success(value ? "บันทึกหมายเหตุผู้ตรวจแล้ว" : "ลบหมายเหตุผู้ตรวจแล้ว");
+    setEditing(null);
+  };
+
 
   const resolve = (subject: string, grade: string, lesson: string, i: number, base: string): StatusKey =>
     overrides[keyOf(subject, grade, lesson, i)] ?? (base === "ok" ? "passed" : "pending");
