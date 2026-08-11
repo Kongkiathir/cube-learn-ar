@@ -260,7 +260,9 @@ const ModelStatus = () => {
                             <td className="p-3">{it.type}</td>
                             <td className="p-3 align-top">
                               <StatusBadge status={current} />
-                              <div className="mt-2 flex flex-wrap items-center gap-2">
+                            </td>
+                            <td className="p-3 align-top">
+                              <div className="flex flex-wrap items-center gap-2">
                                 <Input
                                   value={codes[k] ?? ""}
                                   onChange={(e) =>
