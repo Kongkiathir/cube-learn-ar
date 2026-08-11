@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +15,7 @@ import { toast } from "sonner";
 import { modelData } from "@/data/modelStatus";
 
 const subjects = ["ภาษาไทย", "วิทยาศาสตร์"] as const;
+const grades = ["ป.1", "ป.2", "ป.3"] as const;
 
 type StatusKey = "pending" | "passed" | "failed" | "revising";
 
@@ -63,6 +65,8 @@ const StatusBadge = ({ status }: { status: StatusKey }) => {
 
 const ModelStatus = () => {
   const [subject, setSubject] = useState<(typeof subjects)[number]>("ภาษาไทย");
+  const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
+  const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
 
   useEffect(() => {
@@ -90,7 +94,17 @@ const ModelStatus = () => {
   const resolve = (subject: string, grade: string, lesson: string, i: number, base: string): StatusKey =>
     overrides[keyOf(subject, grade, lesson, i)] ?? (base === "ok" ? "passed" : "pending");
 
-  const rows = modelData.filter((d) => d.subject === subject);
+  const q = query.trim().toLowerCase();
+  const rows = modelData.filter(
+    (d) =>
+      d.subject === subject &&
+      (gradeFilter === "ทั้งหมด" || d.grade === gradeFilter) &&
+      (q === "" ||
+        d.lessons.some((l) =>
+          l.title.toLowerCase().includes(q) ||
+          l.items.some((it) => it.type.toLowerCase().includes(q) || (it.note ?? "").toLowerCase().includes(q))
+        ))
+  );
 
   const counts = useMemo(() => {
     const c: Record<StatusKey, number> = { pending: 0, passed: 0, failed: 0, revising: 0 };
@@ -141,16 +155,48 @@ const ModelStatus = () => {
           </ul>
         </div>
 
-        <div className="flex justify-center gap-2 mb-8">
-          {subjects.map((s) => (
-            <Button key={s} variant={subject === s ? "default" : "outline"} onClick={() => setSubject(s)}>
-              {s}
-            </Button>
-          ))}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-8 max-w-3xl mx-auto">
+          <div className="flex justify-center gap-2">
+            {subjects.map((s) => (
+              <Button key={s} variant={subject === s ? "default" : "outline"} onClick={() => setSubject(s)}>
+                {s}
+              </Button>
+            ))}
+          </div>
+          <div className="flex justify-center gap-2 flex-wrap">
+            {["ทั้งหมด", ...grades].map((g) => (
+              <Button
+                key={g}
+                size="sm"
+                variant={gradeFilter === g ? "default" : "outline"}
+                onClick={() => setGradeFilter(g)}
+              >
+                {g}
+              </Button>
+            ))}
+          </div>
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="ค้นหาเนื้อหา / ประเภท / หมายเหตุ"
+              className="pl-9 w-full sm:w-72"
+              aria-label="ค้นหาในตาราง Model"
+            />
+          </div>
         </div>
 
         <div className="space-y-8">
-          {rows.map((row) => (
+          {rows.map((row) => {
+            const visibleLessons = row.lessons.filter(
+              (l) =>
+                q === "" ||
+                l.title.toLowerCase().includes(q) ||
+                l.items.some((it) => it.type.toLowerCase().includes(q) || (it.note ?? "").toLowerCase().includes(q))
+            );
+            if (visibleLessons.length === 0) return null;
+            return (
             <div key={row.grade} className="rounded-2xl border border-border/60 bg-card shadow-soft overflow-hidden">
               <div className="px-6 py-4 border-b border-border/60 bg-muted/40">
                 <h3 className="text-lg font-bold">
@@ -173,7 +219,7 @@ const ModelStatus = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {row.lessons.map((lesson) =>
+                    {visibleLessons.map((lesson) =>
                       lesson.items.map((it, i) => {
                         const k = keyOf(row.subject, row.grade, lesson.title, i);
                         const current = resolve(row.subject, row.grade, lesson.title, i, it.status);
@@ -235,7 +281,11 @@ const ModelStatus = () => {
                 </table>
               </div>
             </div>
-          ))}
+            );
+          })}
+          {rows.length === 0 && (
+            <p className="text-center text-muted-foreground py-10">ไม่พบรายการที่ตรงกับการค้นหา</p>
+          )}
         </div>
       </div>
     </section>
