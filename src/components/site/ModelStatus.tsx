@@ -188,7 +188,15 @@ const ModelStatus = () => {
         </div>
 
         <div className="space-y-8">
-          {rows.map((row) => (
+          {rows.map((row) => {
+            const visibleLessons = row.lessons.filter(
+              (l) =>
+                q === "" ||
+                l.title.toLowerCase().includes(q) ||
+                l.items.some((it) => it.type.toLowerCase().includes(q) || (it.note ?? "").toLowerCase().includes(q))
+            );
+            if (visibleLessons.length === 0) return null;
+            return (
             <div key={row.grade} className="rounded-2xl border border-border/60 bg-card shadow-soft overflow-hidden">
               <div className="px-6 py-4 border-b border-border/60 bg-muted/40">
                 <h3 className="text-lg font-bold">
@@ -211,7 +219,7 @@ const ModelStatus = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {row.lessons.map((lesson) =>
+                    {visibleLessons.map((lesson) =>
                       lesson.items.map((it, i) => {
                         const k = keyOf(row.subject, row.grade, lesson.title, i);
                         const current = resolve(row.subject, row.grade, lesson.title, i, it.status);
