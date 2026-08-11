@@ -52,6 +52,7 @@ const STATUS: Record<
 
 const STORAGE_KEY = "cu-ai-model-status";
 const COMMENTS_KEY = "cu-ai-model-comments";
+const SECRET = "2499";
 const keyOf = (subject: string, grade: string, lesson: string, i: number) => `${subject}|${grade}|${lesson}|${i}`;
 
 const StatusBadge = ({ status }: { status: StatusKey }) => {
@@ -70,6 +71,7 @@ const ModelStatus = () => {
   const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
   const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
+  const [codes, setCodes] = useState<Record<string, string>>({});
   const [comments, setComments] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
   const [draft, setDraft] = useState("");
@@ -84,6 +86,19 @@ const ModelStatus = () => {
       /* ignore */
     }
   }, []);
+
+  const setStatus = (k: string, value: StatusKey) => {
+    setOverrides((prev) => {
+      const next = { ...prev, [k]: value };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+    toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
+  };
 
   const saveComment = () => {
     if (!editing) return;
@@ -226,7 +241,7 @@ const ModelStatus = () => {
                       <th scope="col" className="p-3">เนื้อหา</th>
                       <th scope="col" className="p-3 w-40">ประเภท</th>
                       <th scope="col" className="p-3 w-44">สถานะ</th>
-                      <th scope="col" className="p-3 w-36">หมายเหตุ</th>
+                      <th scope="col" className="p-3 w-56">รหัสลับ</th>
                       <th scope="col" className="p-3 w-56">หมายเหตุผู้ตรวจ</th>
                     </tr>
                   </thead>
