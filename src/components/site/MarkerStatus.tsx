@@ -192,7 +192,9 @@ const MarkerStatus = () => {
                             )}
                           </td>
                         </tr>
-                      ))
+                        );
+                      })
+
                     )}
                   </tbody>
                 </table>
