@@ -97,7 +97,7 @@ const MarkerStatus = () => {
                       <th scope="col" className="p-3 w-16">บทที่</th>
                       <th scope="col" className="p-3">เนื้อหา</th>
                       <th scope="col" className="p-3">Marker</th>
-                      <th scope="col" className="p-3 w-40">สถานะ</th>
+                      <th scope="col" className="p-3 w-64">สถานะ</th>
                       <th scope="col" className="p-3 w-24">ไฟล์</th>
                     </tr>
                   </thead>
