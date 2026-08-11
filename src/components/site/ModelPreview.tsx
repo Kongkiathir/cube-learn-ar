@@ -165,7 +165,8 @@ const typeMeta: Record<ItemType, { icon: typeof User; color: string }> = {
 };
 
 export const ModelPreview = ({ open, onClose, type, title, url }: ModelPreviewProps) => {
-  const meta = typeMeta[type] ?? typeMeta["วัตถุประกอบฉาก"];
+  const itemType = normalizeType(type);
+  const meta = typeMeta[itemType] ?? typeMeta["วัตถุประกอบฉาก"];
   const Icon = meta.icon;
 
   const scene = useMemo(() => {
