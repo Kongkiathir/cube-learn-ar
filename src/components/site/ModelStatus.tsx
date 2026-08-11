@@ -69,6 +69,7 @@ const ModelStatus = () => {
   const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
   const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
+  const [preview, setPreview] = useState<{ type: string; title: string; url: string | null } | null>(null);
 
   useEffect(() => {
     try {
