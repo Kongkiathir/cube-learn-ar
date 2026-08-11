@@ -1,9 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search, Eye } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search, Eye, MessageSquarePlus } from "lucide-react";
 import { ModelPreview } from "@/components/site/ModelPreview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
