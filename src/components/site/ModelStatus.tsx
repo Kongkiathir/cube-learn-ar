@@ -308,6 +308,7 @@ const ModelStatus = () => {
                                 aria-label={`บันทึกหมายเหตุผู้ตรวจสำหรับ ${it.type} ในบทเรียน ${lesson.title}`}
                                 onClick={() => {
                                   setDraft(comments[k] ?? "");
+                                  setCommentCode("");
                                   setEditing({ k, label: `${lesson.title} · ${it.type}` });
                                 }}
                               >
