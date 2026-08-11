@@ -75,6 +75,7 @@ const ModelStatus = () => {
   const [comments, setComments] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
   const [draft, setDraft] = useState("");
+  const [commentCode, setCommentCode] = useState("");
 
   useEffect(() => {
     try {
@@ -116,6 +117,7 @@ const ModelStatus = () => {
     });
     toast.success(value ? "บันทึกหมายเหตุผู้ตรวจแล้ว" : "ลบหมายเหตุผู้ตรวจแล้ว");
     setEditing(null);
+    setCommentCode("");
   };
 
 
@@ -306,6 +308,7 @@ const ModelStatus = () => {
                                 aria-label={`บันทึกหมายเหตุผู้ตรวจสำหรับ ${it.type} ในบทเรียน ${lesson.title}`}
                                 onClick={() => {
                                   setDraft(comments[k] ?? "");
+                                  setCommentCode("");
                                   setEditing({ k, label: `${lesson.title} · ${it.type}` });
                                 }}
                               >
@@ -329,7 +332,7 @@ const ModelStatus = () => {
         </div>
       </div>
 
-      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+      <Dialog open={!!editing} onOpenChange={(o) => { if (!o) { setEditing(null); setCommentCode(""); } }}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>หมายเหตุ/คอมเมนต์ของผู้ตรวจ</DialogTitle>
@@ -342,11 +345,25 @@ const ModelStatus = () => {
             placeholder="ระบุข้อเสนอแนะ เช่น ปรับสัดส่วนโมเดล / แก้สีให้ตรงกับเนื้อหา"
             aria-label="ข้อความหมายเหตุผู้ตรวจ"
           />
+          <div className="flex items-center gap-2">
+            <Input
+              value={commentCode}
+              onChange={(e) => setCommentCode(e.target.value.slice(0, 4))}
+              maxLength={4}
+              inputMode="numeric"
+              placeholder="รหัสลับ"
+              aria-label="รหัสลับสำหรับบันทึกหมายเหตุผู้ตรวจ"
+              className="h-8 w-28 text-center tracking-widest"
+            />
+            <span className="text-sm text-muted-foreground">กรอก 2499 เพื่อบันทึก</span>
+          </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditing(null)}>
               ยกเลิก
             </Button>
-            <Button onClick={saveComment}>บันทึก</Button>
+            <Button disabled={commentCode !== SECRET} onClick={saveComment}>
+              บันทึก
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
