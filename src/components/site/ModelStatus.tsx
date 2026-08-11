@@ -1,9 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search, Eye } from "lucide-react";
+import { CheckCircle2, Clock, ExternalLink, Boxes, XCircle, Wrench, Pencil, Search, Eye, MessageSquarePlus } from "lucide-react";
 import { ModelPreview } from "@/components/site/ModelPreview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,6 +60,7 @@ const STATUS: Record<
 };
 
 const STORAGE_KEY = "cu-ai-model-status";
+const COMMENTS_KEY = "cu-ai-model-comments";
 const keyOf = (subject: string, grade: string, lesson: string, i: number) => `${subject}|${grade}|${lesson}|${i}`;
 
 const StatusBadge = ({ status }: { status: StatusKey }) => {
@@ -70,11 +80,16 @@ const ModelStatus = () => {
   const [query, setQuery] = useState("");
   const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
   const [preview, setPreview] = useState<{ type: string; title: string; url: string | null } | null>(null);
+  const [comments, setComments] = useState<Record<string, string>>({});
+  const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
+  const [draft, setDraft] = useState("");
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) setOverrides(JSON.parse(raw));
+      const rawC = localStorage.getItem(COMMENTS_KEY);
+      if (rawC) setComments(JSON.parse(rawC));
     } catch {
       /* ignore */
     }
@@ -93,19 +108,43 @@ const ModelStatus = () => {
     toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
   };
 
+  const saveComment = () => {
+    if (!editing) return;
+    const value = draft.trim();
+    setComments((prev) => {
+      const next = { ...prev };
+      if (value) next[editing.k] = value;
+      else delete next[editing.k];
+      try {
+        localStorage.setItem(COMMENTS_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+    toast.success(value ? "บันทึกหมายเหตุผู้ตรวจแล้ว" : "ลบหมายเหตุผู้ตรวจแล้ว");
+    setEditing(null);
+  };
+
+
   const resolve = (subject: string, grade: string, lesson: string, i: number, base: string): StatusKey =>
     overrides[keyOf(subject, grade, lesson, i)] ?? (base === "ok" ? "passed" : "pending");
 
   const q = query.trim().toLowerCase();
+  const matchLesson = (subj: string, grade: string, l: { title: string; items: { type: string; note?: string | null }[] }) =>
+    q === "" ||
+    l.title.toLowerCase().includes(q) ||
+    l.items.some(
+      (it, i) =>
+        it.type.toLowerCase().includes(q) ||
+        (it.note ?? "").toLowerCase().includes(q) ||
+        (comments[keyOf(subj, grade, l.title, i)] ?? "").toLowerCase().includes(q)
+    );
   const rows = modelData.filter(
     (d) =>
       d.subject === subject &&
       (gradeFilter === "ทั้งหมด" || d.grade === gradeFilter) &&
-      (q === "" ||
-        d.lessons.some((l) =>
-          l.title.toLowerCase().includes(q) ||
-          l.items.some((it) => it.type.toLowerCase().includes(q) || (it.note ?? "").toLowerCase().includes(q))
-        ))
+      d.lessons.some((l) => matchLesson(d.subject, d.grade, l))
   );
 
   const counts = useMemo(() => {
@@ -191,12 +230,7 @@ const ModelStatus = () => {
 
         <div className="space-y-8">
           {rows.map((row) => {
-            const visibleLessons = row.lessons.filter(
-              (l) =>
-                q === "" ||
-                l.title.toLowerCase().includes(q) ||
-                l.items.some((it) => it.type.toLowerCase().includes(q) || (it.note ?? "").toLowerCase().includes(q))
-            );
+            const visibleLessons = row.lessons.filter((l) => matchLesson(row.subject, row.grade, l));
             if (visibleLessons.length === 0) return null;
             return (
             <div key={row.grade} className="rounded-2xl border border-border/60 bg-card shadow-soft overflow-hidden">
@@ -216,6 +250,7 @@ const ModelStatus = () => {
                       <th scope="col" className="p-3 w-40">ประเภท</th>
                       <th scope="col" className="p-3 w-44">สถานะ</th>
                       <th scope="col" className="p-3 w-36">หมายเหตุ</th>
+                      <th scope="col" className="p-3 w-56">หมายเหตุผู้ตรวจ</th>
                       <th scope="col" className="p-3 w-28">พรีวิว 3D</th>
                       <th scope="col" className="p-3 w-20">ไฟล์</th>
                       <th scope="col" className="p-3 w-36">อัปเดต</th>
@@ -238,6 +273,26 @@ const ModelStatus = () => {
                               <StatusBadge status={current} />
                             </td>
                             <td className="p-3 text-muted-foreground">{it.note ?? "-"}</td>
+                            <td className="p-3 align-top">
+                              {comments[k] ? (
+                                <p className="whitespace-pre-wrap text-foreground">{comments[k]}</p>
+                              ) : (
+                                <span className="text-muted-foreground">ยังไม่มีหมายเหตุ</span>
+                              )}
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="mt-1 px-2 text-primary"
+                                aria-label={`บันทึกหมายเหตุผู้ตรวจสำหรับ ${it.type} ในบทเรียน ${lesson.title}`}
+                                onClick={() => {
+                                  setDraft(comments[k] ?? "");
+                                  setEditing({ k, label: `${lesson.title} · ${it.type}` });
+                                }}
+                              >
+                                <MessageSquarePlus className="h-3.5 w-3.5 mr-1.5" />
+                                {comments[k] ? "แก้ไขหมายเหตุ" : "เพิ่มหมายเหตุ"}
+                              </Button>
+                            </td>
                             <td className="p-3">
                               <Button
                                 variant="secondary"
@@ -312,6 +367,28 @@ const ModelStatus = () => {
           url={preview.url}
         />
       )}
+
+      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>หมายเหตุ/คอมเมนต์ของผู้ตรวจ</DialogTitle>
+            <DialogDescription>{editing?.label}</DialogDescription>
+          </DialogHeader>
+          <Textarea
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            rows={5}
+            placeholder="ระบุข้อเสนอแนะ เช่น ปรับสัดส่วนโมเดล / แก้สีให้ตรงกับเนื้อหา"
+            aria-label="ข้อความหมายเหตุผู้ตรวจ"
+          />
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditing(null)}>
+              ยกเลิก
+            </Button>
+            <Button onClick={saveComment}>บันทึก</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
