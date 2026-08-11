@@ -241,7 +241,7 @@ const ModelStatus = () => {
                       <th scope="col" className="p-3">เนื้อหา</th>
                       <th scope="col" className="p-3 w-40">ประเภท</th>
                       <th scope="col" className="p-3 w-44">สถานะ</th>
-                      <th scope="col" className="p-3 w-56">รหัสลับ</th>
+                      <th scope="col" className="p-3 w-56">หมายเหตุ</th>
                       <th scope="col" className="p-3 w-56">หมายเหตุผู้ตรวจ</th>
                     </tr>
                   </thead>
