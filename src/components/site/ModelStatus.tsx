@@ -332,7 +332,7 @@ const ModelStatus = () => {
         </div>
       </div>
 
-      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+      <Dialog open={!!editing} onOpenChange={(o) => { if (!o) { setEditing(null); setCommentCode(""); } }}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>หมายเหตุ/คอมเมนต์ของผู้ตรวจ</DialogTitle>
