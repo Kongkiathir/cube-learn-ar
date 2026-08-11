@@ -367,6 +367,28 @@ const ModelStatus = () => {
           url={preview.url}
         />
       )}
+
+      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>หมายเหตุ/คอมเมนต์ของผู้ตรวจ</DialogTitle>
+            <DialogDescription>{editing?.label}</DialogDescription>
+          </DialogHeader>
+          <Textarea
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            rows={5}
+            placeholder="ระบุข้อเสนอแนะ เช่น ปรับสัดส่วนโมเดล / แก้สีให้ตรงกับเนื้อหา"
+            aria-label="ข้อความหมายเหตุผู้ตรวจ"
+          />
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditing(null)}>
+              ยกเลิก
+            </Button>
+            <Button onClick={saveComment}>บันทึก</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
