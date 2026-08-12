@@ -190,6 +190,11 @@ export const markerData: MarkerSubject[] = [
             "status": "pending"
           },
           {
+            "name": "วงล้อผันวรรณยุกต์2",
+            "url": "https://drive.google.com/file/d/1CNDyDhQTxVedszzHtFlccwJGqtcwppa5/view?usp=drive_link",
+            "status": "pending"
+          },
+          {
             "name": "รถแข่งวรรณยุกต์",
             "url": "https://drive.google.com/file/d/1Ddbv9n9eO6JyiN2GUFRvvqUhvNkb0KFL/view?usp=drive_link",
             "status": "pending"
