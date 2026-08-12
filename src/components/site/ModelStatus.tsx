@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, Boxes, XCircle, Wrench, Search, MessageSquarePlus } from "lucide-react";
+import { CheckCircle2, Clock, Boxes, XCircle, Wrench, Search, MessageSquarePlus, File } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -242,6 +242,7 @@ const ModelStatus = () => {
                     <tr className="text-left">
                       <th scope="col" className="p-3">เนื้อหา</th>
                       <th scope="col" className="p-3 w-40">ประเภท</th>
+                      <th scope="col" className="p-3 w-24">ไฟล์</th>
                       <th scope="col" className="p-3 w-44">สถานะ</th>
                       <th scope="col" className="p-3 w-56">หมายเหตุ</th>
                       <th scope="col" className="p-3 w-56">หมายเหตุผู้ตรวจ</th>
@@ -260,6 +261,21 @@ const ModelStatus = () => {
                               </td>
                             )}
                             <td className="p-3">{it.type}</td>
+                            <td className="p-3 align-top">
+                              {it.url ? (
+                                <a
+                                  href={it.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label="เปิดไฟล์ใน Google Drive"
+                                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                                >
+                                  <File className="h-4 w-4" />
+                                </a>
+                              ) : (
+                                <span className="text-muted-foreground text-sm">-</span>
+                              )}
+                            </td>
                             <td className="p-3 align-top">
                               <StatusBadge status={current} />
                             </td>
