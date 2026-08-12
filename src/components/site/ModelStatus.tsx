@@ -262,6 +262,21 @@ const ModelStatus = () => {
                             )}
                             <td className="p-3">{it.type}</td>
                             <td className="p-3 align-top">
+                              {it.url ? (
+                                <a
+                                  href={it.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label="เปิดไฟล์ใน Google Drive"
+                                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                                >
+                                  <File className="h-4 w-4" />
+                                </a>
+                              ) : (
+                                <span className="text-muted-foreground text-sm">-</span>
+                              )}
+                            </td>
+                            <td className="p-3 align-top">
                               <StatusBadge status={current} />
                             </td>
                             <td className="p-3 align-top">
