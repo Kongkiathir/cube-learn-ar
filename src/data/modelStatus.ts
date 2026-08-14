@@ -67,7 +67,7 @@ export const modelData: ModelSubject[] = [
             "type": "ฉาก",
             "status": "pending",
             "note": null,
-            "url": "https://drive.google.com/file/d/1yp-udlk7koMrlLA5QeOQ9yaaPJh11arV/view?usp=drivesdk"
+            "url": "https://drive.google.com/drive/folders/1IqOBAwhVmeRuL9Beg32IET7UM3v8QcSM?usp=drive_link"
           },
           {
             "type": "วัตถุประกอบฉาก",
