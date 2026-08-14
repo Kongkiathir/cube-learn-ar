@@ -269,13 +269,13 @@ export const modelData: ModelSubject[] = [
             "type": "ฉาก",
             "status": "pending",
             "note": null,
-            "url": "https://drive.google.com/drive/folders/1ocbYSt19SOfHFOjeybvrM5uMn23vymTl"
+            "url": "https://drive.google.com/drive/folders/1S6_MMH9LLOUMcAhsSJ1ypLk4GnMNAmRQ"
           },
           {
             "type": "วัตถุประกอบฉาก",
             "status": "pending",
             "note": null,
-            "url": "https://drive.google.com/drive/folders/1S6_MMH9LLOUMcAhsSJ1ypLk4GnMNAmRQ"
+            "url": "https://drive.google.com/drive/folders/1ocbYSt19SOfHFOjeybvrM5uMn23vymTl"
           }
         ]
       },
@@ -361,19 +361,19 @@ export const modelData: ModelSubject[] = [
             "type": "ตัวละคร",
             "status": "pending",
             "note": null,
-            "url": "https://drive.google.com/drive/folders/10Hy4Z6O42oxjDls_TB4IXIl0Gp5g-gAP"
+            "url": "https://drive.google.com/drive/folders/1JRr8UvfoCZOWb-3qlwfsIYB843qkSPrA?usp=drive_link"
           },
           {
             "type": "ฉาก",
             "status": "pending",
             "note": null,
-            "url": "https://drive.google.com/drive/folders/1253f37iBCF4u07nElRjkzDacTGRKJAed"
+            "url": "https://drive.google.com/drive/folders/1frEv_x04YCYtb12Qu86CZYNhHFHjWYkR?usp=drive_link"
           },
           {
             "type": "วัตถุประกอบฉาก",
             "status": "pending",
             "note": null,
-            "url": "https://drive.google.com/drive/folders/13CcWWy691M6Gh21hnSOU21Cn7QkvJWAo"
+            "url": "https://drive.google.com/drive/folders/1wATC7EMdiYreUwWkeJ5ymZxY2JhJDiS2?usp=drive_link"
           }
         ]
       }
@@ -396,7 +396,7 @@ export const modelData: ModelSubject[] = [
             "type": "ฉาก",
             "status": "pending",
             "note": null,
-            "url": "https://drive.google.com/file/d/1Q6cv4wbhf_LK_al3qGRUwalDh0z8FRaY/view?usp=drivesdk"
+            "url": "https://drive.google.com/drive/folders/1_jAhGZTju3Ji27bHRtRNjI39A_UT099R?usp=drive_link"
           },
           {
             "type": "วัตถุประกอบฉาก",
@@ -436,7 +436,7 @@ export const modelData: ModelSubject[] = [
             "type": "ตัวละคร",
             "status": "pending",
             "note": null,
-            "url": "https://drive.google.com/file/d/1iEm4b5xW2fPEtZFhT-uoUNoTTEsVeYEI/view?usp=drivesdk"
+            "url": "https://drive.google.com/drive/folders/1U1m4JNUDS3BmkQJdV9AWyiepxURjNQql?usp=drive_link"
           },
           {
             "type": "ฉาก",
