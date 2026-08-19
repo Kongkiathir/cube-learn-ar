@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { CheckCircle2, Clock, Boxes, XCircle, Wrench, Search, MessageSquarePlus, File } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { modelData } from "@/data/modelStatus";
+import { useReviewStatus } from "@/hooks/useReviewStatus";
 
 const subjects = ["ภาษาไทย", "วิทยาศาสตร์"] as const;
 const grades = ["ป.1", "ป.2", "ป.3"] as const;
@@ -50,8 +51,6 @@ const STATUS: Record<
   },
 };
 
-const STORAGE_KEY = "cu-ai-model-status";
-const COMMENTS_KEY = "cu-ai-model-comments";
 const SECRET = "2499";
 const keyOf = (subject: string, grade: string, lesson: string, i: number) => `${subject}|${grade}|${lesson}|${i}`;
 
@@ -70,59 +69,47 @@ const ModelStatus = () => {
   const [subject, setSubject] = useState<(typeof subjects)[number]>("ภาษาไทย");
   const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
   const [query, setQuery] = useState("");
-  const [overrides, setOverrides] = useState<Record<string, StatusKey>>({});
   const [codes, setCodes] = useState<Record<string, string>>({});
-  const [comments, setComments] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
   const [draft, setDraft] = useState("");
   const [commentCode, setCommentCode] = useState("");
+  const { entries, save } = useReviewStatus("model");
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setOverrides(JSON.parse(raw));
-      const rawC = localStorage.getItem(COMMENTS_KEY);
-      if (rawC) setComments(JSON.parse(rawC));
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const setStatus = (k: string, value: StatusKey) => {
-    setOverrides((prev) => {
-      const next = { ...prev, [k]: value };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        /* ignore */
-      }
-      return next;
+  const overrides = useMemo(() => {
+    const o: Record<string, StatusKey> = {};
+    Object.entries(entries).forEach(([k, v]) => {
+      if (v.review) o[k] = v.review as StatusKey;
     });
-    toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
+    return o;
+  }, [entries]);
+
+  const comments = useMemo(() => {
+    const c: Record<string, string> = {};
+    Object.entries(entries).forEach(([k, v]) => {
+      if (v.comment) c[k] = v.comment;
+    });
+    return c;
+  }, [entries]);
+
+  const setStatus = async (k: string, value: StatusKey) => {
+    const ok = await save(k, { review: value });
+    if (ok) toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
+    else toast.error("บันทึกไม่สำเร็จ");
   };
 
-  const saveComment = () => {
+  const saveComment = async () => {
     if (!editing) return;
     const value = draft.trim();
-    setComments((prev) => {
-      const next = { ...prev };
-      if (value) next[editing.k] = value;
-      else delete next[editing.k];
-      try {
-        localStorage.setItem(COMMENTS_KEY, JSON.stringify(next));
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-    toast.success(value ? "บันทึกหมายเหตุผู้ตรวจแล้ว" : "ลบหมายเหตุผู้ตรวจแล้ว");
+    const ok = await save(editing.k, { comment: value || null });
+    if (ok) toast.success(value ? "บันทึกหมายเหตุผู้ตรวจแล้ว" : "ลบหมายเหตุผู้ตรวจแล้ว");
+    else toast.error("บันทึกไม่สำเร็จ");
     setEditing(null);
     setCommentCode("");
   };
 
-
   const resolve = (subject: string, grade: string, lesson: string, i: number, base: string): StatusKey =>
     overrides[keyOf(subject, grade, lesson, i)] ?? (base === "ok" ? "passed" : "pending");
+
 
   const q = query.trim().toLowerCase();
   const matchLesson = (subj: string, grade: string, l: { title: string; items: { type: string; note?: string | null }[] }) =>

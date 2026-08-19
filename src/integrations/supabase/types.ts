@@ -92,6 +92,36 @@ export type Database = {
         }
         Relationships: []
       }
+      review_status: {
+        Row: {
+          comment: string | null
+          created_at: string
+          id: string
+          item_key: string
+          kind: string
+          review: string | null
+          updated_at: string
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          item_key: string
+          kind: string
+          review?: string | null
+          updated_at?: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          item_key?: string
+          kind?: string
+          review?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

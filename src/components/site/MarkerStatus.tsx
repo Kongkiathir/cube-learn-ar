@@ -1,42 +1,29 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CheckCircle2, Clock, ExternalLink, ClipboardCheck, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 import { markerData } from "@/data/markerStatus";
+import { useReviewStatus } from "@/hooks/useReviewStatus";
 
 const subjects = ["ภาษาไทย", "วิทยาศาสตร์"] as const;
 const SECRET = "2499";
-const REVIEW_KEY = "cu-ai-marker-reviews";
 
 type Review = "pass" | "fail";
 
 const MarkerStatus = () => {
   const [subject, setSubject] = useState<(typeof subjects)[number]>("ภาษาไทย");
   const [codes, setCodes] = useState<Record<string, string>>({});
-  const [reviews, setReviews] = useState<Record<string, Review>>({});
+  const { entries, save } = useReviewStatus("marker");
   const rows = markerData.filter((d) => d.subject === subject);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(REVIEW_KEY);
-      if (raw) setReviews(JSON.parse(raw));
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const setReview = (key: string, value: Review) => {
-    setReviews((prev) => {
-      const next = { ...prev, [key]: value };
-      try {
-        localStorage.setItem(REVIEW_KEY, JSON.stringify(next));
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
+  const setReview = async (key: string, value: Review) => {
+    const ok = await save(key, { review: value });
+    if (ok) toast.success(value === "pass" ? "บันทึกสถานะ: ผ่าน" : "บันทึกสถานะ: ไม่ผ่าน");
+    else toast.error("บันทึกไม่สำเร็จ");
   };
+
 
   const total = markerData.reduce(
     (n, s) => n + s.lessons.reduce((m, l) => m + l.markers.length, 0),
@@ -106,7 +93,7 @@ const MarkerStatus = () => {
                       lesson.markers.map((m, i) => {
                         const key = `${row.subject}|${row.grade}|${lesson.no}|${i}`;
                         const unlocked = (codes[key] ?? "") === SECRET;
-                        const review = reviews[key];
+                        const review = entries[key]?.review;
                         return (
                         <tr key={`${lesson.no}-${i}`} className="border-t border-border/60 hover:bg-muted/30 transition-colors">
                           {i === 0 && (
