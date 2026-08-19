@@ -93,7 +93,7 @@ const MarkerStatus = () => {
                       lesson.markers.map((m, i) => {
                         const key = `${row.subject}|${row.grade}|${lesson.no}|${i}`;
                         const unlocked = (codes[key] ?? "") === SECRET;
-                        const review = reviews[key];
+                        const review = entries[key]?.review;
                         return (
                         <tr key={`${lesson.no}-${i}`} className="border-t border-border/60 hover:bg-muted/30 transition-colors">
                           {i === 0 && (
