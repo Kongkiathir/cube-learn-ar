@@ -30,7 +30,18 @@ const MarkerStatus = () => {
     0
   );
   const done = markerData.reduce(
-    (n, s) => n + s.lessons.reduce((m, l) => m + l.markers.filter((k) => k.status === "ok").length, 0),
+    (n, s) =>
+      n +
+      s.lessons.reduce(
+        (m, l) =>
+          m +
+          l.markers.filter((k, i) => {
+            const key = `${s.subject}|${s.grade}|${l.no}|${i}`;
+            const review = entries[key]?.review;
+            return review ? review === "pass" : k.status === "ok";
+          }).length,
+        0
+      ),
     0
   );
 
