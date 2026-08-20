@@ -57,8 +57,12 @@ const keyOf = (subject: string, grade: string, lesson: string, i: number) => `${
 const StatusBadge = ({ status }: { status: StatusKey }) => {
   const s = STATUS[status];
   const Icon = s.icon;
+  const isPassed = status === "passed";
   return (
-    <Badge variant={s.variant} className="gap-1">
+    <Badge
+      variant={s.variant}
+      className={`gap-1 ${isPassed ? "bg-green-600 text-white hover:bg-green-600 border-transparent" : ""}`}
+    >
       <Icon className="h-3.5 w-3.5" />
       {s.label}
     </Badge>
