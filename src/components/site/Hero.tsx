@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { PlayCircle, Download, Sparkles } from "lucide-react";
-import heroImg from "@/assets/hero-cula-ar.jpeg";
+import { useSection } from "@/hooks/useSiteContent";
 
 const Hero = () => {
+  const c = useSection("hero");
+
   return (
     <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-soft">
       <div className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
@@ -12,33 +14,25 @@ const Hero = () => {
         <div className="animate-fade-up">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/70 backdrop-blur border border-primary/20 px-4 py-1.5 text-sm font-medium text-primary shadow-soft">
             <Sparkles className="h-4 w-4" />
-            สื่อ AR สำหรับประถมศึกษาปีที่ 1–3
+            {c.badge}
           </div>
           <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-foreground">
-            สื่อการเรียนรู้
-            <span className="block bg-gradient-hero bg-clip-text text-transparent">ด้วยเทคโนโลยี AR</span>
-            <span className="block text-3xl sm:text-4xl lg:text-5xl mt-2 text-foreground/80">เพื่อการศึกษาขั้นพื้นฐาน</span>
+            {c.titleLine1}
+            <span className="block bg-gradient-hero bg-clip-text text-transparent">{c.titleLine2}</span>
+            <span className="block text-3xl sm:text-4xl lg:text-5xl mt-2 text-foreground/80">{c.titleLine3}</span>
           </h1>
-          <p className="mt-6 text-lg text-muted-foreground max-w-xl">
-            สื่อผสมผสานระหว่างสื่อสิ่งพิมพ์และเทคโนโลยีความเป็นจริงเสริม (AR Hybrid Learning Media)
-            สำหรับรายวิชา <strong className="text-foreground">ภาษาไทย</strong> และ{" "}
-            <strong className="text-foreground">วิทยาศาสตร์</strong> — เห็น • จับ • สแกน • โต้ตอบ
-          </p>
+          <p className="mt-6 text-lg text-muted-foreground max-w-xl">{c.description}</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Button variant="hero" size="xl" asChild>
-              <a href="#demo"><PlayCircle /> ทดลอง AR ผ่านวิดีโอ</a>
+              <a href="#demo"><PlayCircle /> {c.cta1}</a>
             </Button>
             <Button variant="soft" size="xl" asChild>
-              <a href="#download"><Download /> ดาวน์โหลดชุดสื่อ</a>
+              <a href="#download"><Download /> {c.cta2}</a>
             </Button>
           </div>
           <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
-            {[
-              { n: "ป.1–3", l: "ระดับชั้น" },
-              { n: "2", l: "รายวิชา" },
-              { n: "Low-cost", l: "พิมพ์ใช้เองได้" },
-            ].map((s) => (
-              <div key={s.l}>
+            {c.stats.map((s, i) => (
+              <div key={i}>
                 <div className="text-2xl font-bold text-primary">{s.n}</div>
                 <div className="text-xs text-muted-foreground mt-1">{s.l}</div>
               </div>
@@ -49,8 +43,8 @@ const Hero = () => {
         <div className="relative animate-fade-up" style={{ animationDelay: "0.2s" }}>
           <div className="absolute inset-0 bg-gradient-hero rounded-[2.5rem] blur-2xl opacity-30 animate-pulse-glow" />
           <img
-            src={heroImg}
-            alt="สื่อการเรียนรู้ AR จุฬาฯ — นักเรียนใช้แท็บเล็ตสำรวจโมเดลสมอง 3 มิติ ที่มหาวิทยาลัยจุฬาลงกรณ์"
+            src={c.image}
+            alt={c.imageAlt}
             className="relative rounded-[2rem] shadow-elegant w-full animate-float-slow"
           />
           <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-elegant p-4 flex items-center gap-3 animate-float">
