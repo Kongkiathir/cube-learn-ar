@@ -166,6 +166,9 @@ const AdminDashboard = () => {
             </div>
           </div>
           <div className="flex gap-2">
+            <Button variant="default" size="sm" onClick={() => navigate("/admin/content")}>
+              <Pencil className="h-4 w-4 mr-1.5" />แก้ไขเนื้อหาเว็บ
+            </Button>
             <Button variant="outline" size="sm" onClick={() => navigate("/admin/debug")}>
               <Shield className="h-4 w-4 mr-1.5" />Debug
             </Button>
