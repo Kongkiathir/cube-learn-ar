@@ -11,6 +11,7 @@ import AccessibilityReport from "./pages/AccessibilityReport.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminDashboard from "./pages/AdminDashboard.tsx";
 import AdminDebug from "./pages/AdminDebug.tsx";
+import ContentEditor from "./pages/admin/ContentEditor.tsx";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/debug" element={<AdminDebug />} />
+            <Route path="/admin/content" element={<ContentEditor />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

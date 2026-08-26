@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, Mail, Eye, Download, Send, Activity, Trash2, Shield, UserPlus } from "lucide-react";
+import { LogOut, Mail, Eye, Download, Send, Activity, Trash2, Shield, UserPlus, Pencil } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
@@ -166,6 +166,9 @@ const AdminDashboard = () => {
             </div>
           </div>
           <div className="flex gap-2">
+            <Button variant="default" size="sm" onClick={() => navigate("/admin/content")}>
+              <Pencil className="h-4 w-4 mr-1.5" />แก้ไขเนื้อหาเว็บ
+            </Button>
             <Button variant="outline" size="sm" onClick={() => navigate("/admin/debug")}>
               <Shield className="h-4 w-4 mr-1.5" />Debug
             </Button>

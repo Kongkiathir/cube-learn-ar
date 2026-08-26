@@ -1,35 +1,43 @@
 import { Mountain, Layers3, Printer, Coins, Wifi, Network } from "lucide-react";
+import { useSection } from "@/hooks/useSiteContent";
 
-const features = [
-  { icon: Mountain, title: "AR ภูเขาไฟปะทุ 3 มิติ", desc: "แสดงการปะทุพร้อมป้ายคำศัพท์ Ash, Vent, Lava ฯลฯ", tone: "from-accent/60 to-muted", color: "text-primary" },
-  { icon: Layers3, title: "โครงสร้างภายในโลก", desc: "Crust • Mantle • Outer Core • Inner Core ในรูปแบบ 3 มิติ", tone: "from-accent/40 to-muted", color: "text-primary" },
-  { icon: Printer, title: "พิมพ์ใช้เองได้ (PDF)", desc: "AR Cube + Flash Cards พร้อมพิมพ์บนกระดาษ A4", tone: "from-accent/70 to-muted", color: "text-secondary" },
-  { icon: Coins, title: "Low-cost Innovation", desc: "ใช้งานได้โดยไม่ต้องใช้อุปกรณ์ราคาแพง", tone: "from-accent/40 to-muted", color: "text-primary" },
-  { icon: Wifi, title: "Online + Offline", desc: "ใช้ผ่านเว็บ/วิดีโอ หรือพิมพ์ + แอปพลิเคชัน", tone: "from-muted to-accent/50", color: "text-secondary" },
-  { icon: Network, title: "ขยายผลระดับประเทศ", desc: "รองรับการนำไปใช้ในสถานศึกษาทั่วประเทศ", tone: "from-muted to-accent/60", color: "text-primary" },
+const styles = [
+  { icon: Mountain, tone: "from-accent/60 to-muted", color: "text-primary" },
+  { icon: Layers3, tone: "from-accent/40 to-muted", color: "text-primary" },
+  { icon: Printer, tone: "from-accent/70 to-muted", color: "text-secondary" },
+  { icon: Coins, tone: "from-accent/40 to-muted", color: "text-primary" },
+  { icon: Wifi, tone: "from-muted to-accent/50", color: "text-secondary" },
+  { icon: Network, tone: "from-muted to-accent/60", color: "text-primary" },
 ];
 
-const Features = () => (
-  <section id="features" className="py-20 lg:py-28 bg-gradient-soft">
-    <div className="container">
-      <div className="max-w-3xl mx-auto text-center mb-14">
-        <p className="text-sm font-semibold text-primary uppercase tracking-wider">จุดเด่นเชิงนวัตกรรม</p>
-        <h2 className="mt-3 text-3xl lg:text-5xl font-bold">นวัตกรรมต้นทุนต่ำ ขยายผลได้จริง</h2>
-        <p className="mt-5 text-lg text-muted-foreground">ออกแบบมาให้โรงเรียนทุกขนาดเข้าถึงและนำไปใช้ได้</p>
+const Features = () => {
+  const c = useSection("features");
+  return (
+    <section id="features" className="py-20 lg:py-28 bg-gradient-soft">
+      <div className="container">
+        <div className="max-w-3xl mx-auto text-center mb-14">
+          <p className="text-sm font-semibold text-primary uppercase tracking-wider">{c.eyebrow}</p>
+          <h2 className="mt-3 text-3xl lg:text-5xl font-bold">{c.title}</h2>
+          <p className="mt-5 text-lg text-muted-foreground">{c.subtitle}</p>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {c.cards.map((f, i) => {
+            const s = styles[i % styles.length];
+            const Icon = s.icon;
+            return (
+              <div key={i} className={`card-hover rounded-2xl p-7 bg-gradient-to-br ${s.tone} border border-white shadow-soft overflow-hidden`}>
+                <div className={`h-14 w-14 rounded-2xl bg-white grid place-items-center ${s.color} shadow-soft mb-5`}>
+                  <Icon className="h-7 w-7" />
+                </div>
+                <h3 className="text-xl font-bold text-foreground">{f.title}</h3>
+                <p className="mt-2 text-foreground/70">{f.desc}</p>
+              </div>
+            );
+          })}
+        </div>
       </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {features.map((f, i) => (
-          <div key={i} className={`card-hover rounded-2xl p-7 bg-gradient-to-br ${f.tone} border border-white shadow-soft overflow-hidden`}>
-            <div className={`h-14 w-14 rounded-2xl bg-white grid place-items-center ${f.color} shadow-soft mb-5`}>
-              <f.icon className="h-7 w-7" />
-            </div>
-            <h3 className="text-xl font-bold text-foreground">{f.title}</h3>
-            <p className="mt-2 text-foreground/70">{f.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Features;

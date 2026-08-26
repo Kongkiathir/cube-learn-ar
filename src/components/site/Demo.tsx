@@ -1,30 +1,13 @@
 import { Play, Subtitles } from "lucide-react";
 import { useRef, useState } from "react";
-import demo1 from "@/assets/demo-1.mov";
-import demo2 from "@/assets/demo-2.mov";
+import { useSection } from "@/hooks/useSiteContent";
 
 type Video = {
   title: string;
   desc: string;
   caption: string;
   src: string;
-  poster?: string;
 };
-
-const videos: Video[] = [
-  {
-    title: "ตัวอย่างห้องเรียนจริง",
-    desc: "นักเรียนใช้ AR สำรวจโครงสร้างโลกและภูเขาไฟแบบ 3 มิติ",
-    caption: "คำบรรยายภาษาไทย (Thai captions)",
-    src: demo1,
-  },
-  {
-    title: "การโต้ตอบกับโมเดล AR",
-    desc: "สแกน Marker เพื่อดูโมเดลและหมุนสำรวจรอบทิศทาง",
-    caption: "คำบรรยายภาษาไทย (Thai captions)",
-    src: demo2,
-  },
-];
 
 const VideoCard = ({ video, index }: { video: Video; index: number }) => {
   const ref = useRef<HTMLVideoElement>(null);
@@ -43,15 +26,12 @@ const VideoCard = ({ video, index }: { video: Video; index: number }) => {
         <video
           ref={ref}
           src={video.src}
-          poster={video.poster}
           controls={playing}
           playsInline
           preload="metadata"
           onPause={() => setPlaying(false)}
           className="absolute inset-0 h-full w-full object-cover bg-foreground/80"
         >
-          {/* Thai captions placeholder — drop a .vtt file here when available */}
-          {/* <track kind="captions" srcLang="th" label="ไทย" src="/captions/video-1-th.vtt" default /> */}
           Sorry, your browser does not support embedded videos.
         </video>
 
@@ -67,10 +47,12 @@ const VideoCard = ({ video, index }: { video: Video; index: number }) => {
             <span className="absolute top-3 left-3 text-xs font-semibold bg-white/90 text-primary px-2.5 py-1 rounded-full">
               วิดีโอ {index + 1}
             </span>
-            <span className="absolute bottom-3 left-3 right-3 flex items-center gap-1.5 text-xs font-medium text-white/95 bg-foreground/40 backdrop-blur px-2.5 py-1 rounded-full w-fit">
-              <Subtitles className="h-3.5 w-3.5" />
-              {video.caption}
-            </span>
+            {video.caption && (
+              <span className="absolute bottom-3 left-3 right-3 flex items-center gap-1.5 text-xs font-medium text-white/95 bg-foreground/40 backdrop-blur px-2.5 py-1 rounded-full w-fit">
+                <Subtitles className="h-3.5 w-3.5" />
+                {video.caption}
+              </span>
+            )}
           </button>
         )}
       </div>
@@ -80,26 +62,24 @@ const VideoCard = ({ video, index }: { video: Video; index: number }) => {
   );
 };
 
-const Demo = () => (
-  <section id="demo" className="py-20 lg:py-28 bg-gradient-soft">
-    <div className="container">
-      <div className="max-w-3xl mx-auto text-center mb-14">
-        <p className="text-sm font-semibold text-primary uppercase tracking-wider">ตัวอย่างการใช้งาน</p>
-        <h2 className="mt-3 text-3xl lg:text-5xl font-bold">ทดลอง AR ผ่านวิดีโอ</h2>
-        <p className="mt-5 text-lg text-muted-foreground">
-          ดูตัวอย่างการสแกน การโต้ตอบ และการใช้งานในห้องเรียนจริง — พร้อมรองรับคำบรรยายภาษาไทย
-        </p>
+const Demo = () => {
+  const c = useSection("demo");
+  return (
+    <section id="demo" className="py-20 lg:py-28 bg-gradient-soft">
+      <div className="container">
+        <div className="max-w-3xl mx-auto text-center mb-14">
+          <p className="text-sm font-semibold text-primary uppercase tracking-wider">{c.eyebrow}</p>
+          <h2 className="mt-3 text-3xl lg:text-5xl font-bold">{c.title}</h2>
+          <p className="mt-5 text-lg text-muted-foreground">{c.subtitle}</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {c.videos.map((v, i) => (
+            <VideoCard key={i} video={v} index={i} />
+          ))}
+        </div>
       </div>
-      <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-        {videos.map((v, i) => (
-          <VideoCard key={i} video={v} index={i} />
-        ))}
-      </div>
-      <p className="text-center text-xs text-muted-foreground mt-8">
-        * ใช้วิดีโอตัวอย่างชั่วคราว สามารถแทนที่ด้วยไฟล์จริง และเพิ่มไฟล์คำบรรยาย <code className="px-1 rounded bg-muted">.vtt</code> ภาษาไทยได้ภายหลัง
-      </p>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Demo;
