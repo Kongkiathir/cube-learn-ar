@@ -11,6 +11,7 @@ import AccessibilityReport from "./pages/AccessibilityReport.tsx";
 import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminDashboard from "./pages/AdminDashboard.tsx";
 import AdminDebug from "./pages/AdminDebug.tsx";
+import ContentEditor from "./pages/admin/ContentEditor.tsx";
 
 const queryClient = new QueryClient();
 
