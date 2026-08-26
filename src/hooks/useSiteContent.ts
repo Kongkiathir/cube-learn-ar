@@ -73,7 +73,7 @@ export function useAllContent() {
       k,
       { ...defaultContent[k], ...(overrides[k] ?? {}) },
     ])
-  ) as SiteContent;
+  ) as unknown as SiteContent;
 
   return { content: merged, loading };
 }
