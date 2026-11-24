@@ -1,18 +1,8 @@
 import { useMemo, useState } from "react";
-import { CheckCircle2, Clock, Boxes, XCircle, Wrench, Search, MessageSquarePlus, File } from "lucide-react";
+import { CheckCircle2, Clock, Boxes, XCircle, Wrench, Search, File } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { toast } from "sonner";
 import { modelData } from "@/data/modelStatus";
 import { useReviewStatus } from "@/hooks/useReviewStatus";
 
@@ -51,7 +41,6 @@ const STATUS: Record<
   },
 };
 
-const SECRET = "2499";
 const keyOf = (subject: string, grade: string, lesson: string, i: number) => `${subject}|${grade}|${lesson}|${i}`;
 
 const StatusBadge = ({ status }: { status: StatusKey }) => {
@@ -73,11 +62,7 @@ const ModelStatus = () => {
   const [subject, setSubject] = useState<(typeof subjects)[number]>("ภาษาไทย");
   const [gradeFilter, setGradeFilter] = useState<string>("ทั้งหมด");
   const [query, setQuery] = useState("");
-  const [codes, setCodes] = useState<Record<string, string>>({});
-  const [editing, setEditing] = useState<{ k: string; label: string } | null>(null);
-  const [draft, setDraft] = useState("");
-  const [commentCode, setCommentCode] = useState("");
-  const { entries, save } = useReviewStatus("model");
+  const { entries } = useReviewStatus("model");
 
   const overrides = useMemo(() => {
     const o: Record<string, StatusKey> = {};
@@ -95,21 +80,6 @@ const ModelStatus = () => {
     return c;
   }, [entries]);
 
-  const setStatus = async (k: string, value: StatusKey) => {
-    const ok = await save(k, { review: value });
-    if (ok) toast.success("อัปเดตสถานะแล้ว", { description: STATUS[value].label });
-    else toast.error("บันทึกไม่สำเร็จ");
-  };
-
-  const saveComment = async () => {
-    if (!editing) return;
-    const value = draft.trim();
-    const ok = await save(editing.k, { comment: value || null });
-    if (ok) toast.success(value ? "บันทึกหมายเหตุผู้ตรวจแล้ว" : "ลบหมายเหตุผู้ตรวจแล้ว");
-    else toast.error("บันทึกไม่สำเร็จ");
-    setEditing(null);
-    setCommentCode("");
-  };
 
   const resolve = (subject: string, grade: string, lesson: string, i: number, base: string): StatusKey =>
     overrides[keyOf(subject, grade, lesson, i)] ?? (base === "ok" ? "passed" : "pending");
@@ -235,7 +205,6 @@ const ModelStatus = () => {
                       <th scope="col" className="p-3 w-40">ประเภท</th>
                       <th scope="col" className="p-3 w-24">ไฟล์</th>
                       <th scope="col" className="p-3 w-44">สถานะ</th>
-                      <th scope="col" className="p-3 w-56">หมายเหตุ</th>
                       <th scope="col" className="p-3 w-56">หมายเหตุผู้ตรวจ</th>
                     </tr>
                   </thead>
@@ -271,57 +240,11 @@ const ModelStatus = () => {
                               <StatusBadge status={current} />
                             </td>
                             <td className="p-3 align-top">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <Input
-                                  value={codes[k] ?? ""}
-                                  onChange={(e) =>
-                                    setCodes((p) => ({ ...p, [k]: e.target.value.slice(0, 4) }))
-                                  }
-                                  maxLength={4}
-                                  inputMode="numeric"
-                                  placeholder="รหัสลับ"
-                                  aria-label={`รหัสลับสำหรับ ${it.type} ในบทเรียน ${lesson.title}`}
-                                  className="h-8 w-24 text-center tracking-widest"
-                                />
-                                <Button
-                                  size="sm"
-                                  disabled={(codes[k] ?? "") !== SECRET}
-                                  onClick={() => setStatus(k, "passed")}
-                                  className="h-8 bg-green-600 text-white hover:bg-green-700"
-                                >
-                                  ผ่าน
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="destructive"
-                                  disabled={(codes[k] ?? "") !== SECRET}
-                                  onClick={() => setStatus(k, "failed")}
-                                  className="h-8"
-                                >
-                                  ไม่ผ่าน
-                                </Button>
-                              </div>
-                            </td>
-                            <td className="p-3 align-top">
                               {comments[k] ? (
                                 <p className="whitespace-pre-wrap text-foreground">{comments[k]}</p>
                               ) : (
                                 <span className="text-muted-foreground">ยังไม่มีหมายเหตุ</span>
                               )}
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="mt-1 px-2 text-primary"
-                                aria-label={`บันทึกหมายเหตุผู้ตรวจสำหรับ ${it.type} ในบทเรียน ${lesson.title}`}
-                                onClick={() => {
-                                  setDraft(comments[k] ?? "");
-                                  setCommentCode("");
-                                  setEditing({ k, label: `${lesson.title} · ${it.type}` });
-                                }}
-                              >
-                                <MessageSquarePlus className="h-3.5 w-3.5 mr-1.5" />
-                                {comments[k] ? "แก้ไขหมายเหตุ" : "เพิ่มหมายเหตุ"}
-                              </Button>
                             </td>
                           </tr>
                         );
@@ -339,41 +262,6 @@ const ModelStatus = () => {
         </div>
       </div>
 
-      <Dialog open={!!editing} onOpenChange={(o) => { if (!o) { setEditing(null); setCommentCode(""); } }}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>หมายเหตุ/คอมเมนต์ของผู้ตรวจ</DialogTitle>
-            <DialogDescription>{editing?.label}</DialogDescription>
-          </DialogHeader>
-          <Textarea
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            rows={5}
-            placeholder="ระบุข้อเสนอแนะ เช่น ปรับสัดส่วนโมเดล / แก้สีให้ตรงกับเนื้อหา"
-            aria-label="ข้อความหมายเหตุผู้ตรวจ"
-          />
-          <div className="flex items-center gap-2">
-            <Input
-              value={commentCode}
-              onChange={(e) => setCommentCode(e.target.value.slice(0, 4))}
-              maxLength={4}
-              inputMode="numeric"
-              placeholder="รหัสลับ"
-              aria-label="รหัสลับสำหรับบันทึกหมายเหตุผู้ตรวจ"
-              className="h-8 w-28 text-center tracking-widest"
-            />
-            
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setEditing(null)}>
-              ยกเลิก
-            </Button>
-            <Button disabled={commentCode !== SECRET} onClick={saveComment}>
-              บันทึก
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </section>
   );
 };

@@ -5,6 +5,7 @@ export type ReviewKind = "marker" | "model";
 
 type Entry = { review: string | null; comment: string | null };
 
+/** อ่านผลการตรวจสอบ (อ่านอย่างเดียว — การตรวจสอบเสร็จสิ้นแล้ว) */
 export function useReviewStatus(kind: ReviewKind) {
   const [entries, setEntries] = useState<Record<string, Entry>>({});
   const [loading, setLoading] = useState(true);
@@ -26,34 +27,7 @@ export function useReviewStatus(kind: ReviewKind) {
 
   useEffect(() => {
     load();
-    const channel = supabase
-      .channel(`review_status_${kind}`)
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "review_status", filter: `kind=eq.${kind}` },
-        () => load()
-      )
-      .subscribe();
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [kind, load]);
+  }, [load]);
 
-  const save = useCallback(
-    async (itemKey: string, patch: Partial<Entry>) => {
-      const current = entries[itemKey] ?? { review: null, comment: null };
-      const merged: Entry = { ...current, ...patch };
-      setEntries((p) => ({ ...p, [itemKey]: merged }));
-      const { error } = await supabase
-        .from("review_status")
-        .upsert(
-          { kind, item_key: itemKey, review: merged.review, comment: merged.comment },
-          { onConflict: "kind,item_key" }
-        );
-      return !error;
-    },
-    [entries, kind]
-  );
-
-  return { entries, loading, save };
+  return { entries, loading };
 }

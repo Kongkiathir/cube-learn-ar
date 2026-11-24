@@ -2,28 +2,15 @@ import { useState } from "react";
 import { CheckCircle2, Clock, ExternalLink, ClipboardCheck, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
 import { markerData } from "@/data/markerStatus";
 import { useReviewStatus } from "@/hooks/useReviewStatus";
 
 const subjects = ["ภาษาไทย", "วิทยาศาสตร์"] as const;
-const SECRET = "2499";
-
-type Review = "pass" | "fail";
 
 const MarkerStatus = () => {
   const [subject, setSubject] = useState<(typeof subjects)[number]>("ภาษาไทย");
-  const [codes, setCodes] = useState<Record<string, string>>({});
-  const { entries, save } = useReviewStatus("marker");
+  const { entries } = useReviewStatus("marker");
   const rows = markerData.filter((d) => d.subject === subject);
-
-  const setReview = async (key: string, value: Review) => {
-    const ok = await save(key, { review: value });
-    if (ok) toast.success(value === "pass" ? "บันทึกสถานะ: ผ่าน" : "บันทึกสถานะ: ไม่ผ่าน");
-    else toast.error("บันทึกไม่สำเร็จ");
-  };
-
 
   const total = markerData.reduce(
     (n, s) => n + s.lessons.reduce((m, l) => m + l.markers.length, 0),
@@ -95,7 +82,7 @@ const MarkerStatus = () => {
                       <th scope="col" className="p-3 w-16">บทที่</th>
                       <th scope="col" className="p-3">เนื้อหา</th>
                       <th scope="col" className="p-3">Marker</th>
-                      <th scope="col" className="p-3 w-64">สถานะ</th>
+                      <th scope="col" className="p-3 w-40">สถานะ</th>
                       <th scope="col" className="p-3 w-24">ไฟล์</th>
                     </tr>
                   </thead>
@@ -103,7 +90,6 @@ const MarkerStatus = () => {
                     {row.lessons.map((lesson) =>
                       lesson.markers.map((m, i) => {
                         const key = `${row.subject}|${row.grade}|${lesson.no}|${i}`;
-                        const unlocked = (codes[key] ?? "") === SECRET;
                         const review = entries[key]?.review;
                         return (
                         <tr key={`${lesson.no}-${i}`} className="border-t border-border/60 hover:bg-muted/30 transition-colors">
@@ -143,36 +129,6 @@ const MarkerStatus = () => {
                                 รอการตรวจสอบ
                               </Badge>
                             )}
-                            <div className="mt-2 flex flex-wrap items-center gap-2">
-                              <Input
-                                value={codes[key] ?? ""}
-                                onChange={(e) =>
-                                  setCodes((p) => ({ ...p, [key]: e.target.value.slice(0, 4) }))
-                                }
-                                maxLength={4}
-                                inputMode="numeric"
-                                placeholder="รหัสลับ"
-                                aria-label={`รหัสลับสำหรับ ${m.name}`}
-                                className="h-8 w-24 text-center tracking-widest"
-                              />
-                              <Button
-                                size="sm"
-                                disabled={!unlocked}
-                                onClick={() => setReview(key, "pass")}
-                                className="h-8 bg-green-600 text-white hover:bg-green-700"
-                              >
-                                ผ่าน
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="destructive"
-                                disabled={!unlocked}
-                                onClick={() => setReview(key, "fail")}
-                                className="h-8"
-                              >
-                                ไม่ผ่าน
-                              </Button>
-                            </div>
                           </td>
 
                           <td className="p-3">
