@@ -123,12 +123,10 @@ describe("card hover utility", () => {
     expect(css).toMatch(/\.card-hover:hover\s*{[^}]*box-shadow/);
   });
 
-  it("is applied in Features, Gallery, Download, and Proposal", () => {
+  it("is applied in Features and Download", () => {
     for (const f of [
       "components/site/Features.tsx",
-      "components/site/Gallery.tsx",
       "components/site/Download.tsx",
-      "components/site/Proposal.tsx",
     ]) {
       const src = readFileSync(join(ROOT, f), "utf8");
       expect(src, `${f} should use .card-hover`).toMatch(/card-hover/);

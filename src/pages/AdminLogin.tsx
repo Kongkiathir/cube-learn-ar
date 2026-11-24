@@ -59,7 +59,7 @@ const AdminLogin = () => {
             </div>
             <div>
               <h1 className="font-display font-bold text-xl">Admin Panel</h1>
-              <p className="text-sm text-muted-foreground">CU-AI Project</p>
+              <p className="text-sm text-muted-foreground">CU-AR Project</p>
             </div>
           </div>
           <a

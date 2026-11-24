@@ -161,7 +161,7 @@ const AdminDashboard = () => {
               AR
             </span>
             <div>
-              <div className="font-display font-bold">CU-AI Admin</div>
+              <div className="font-display font-bold">CU-AR Admin</div>
               <div className="text-xs text-muted-foreground">{user?.email}</div>
             </div>
           </div>

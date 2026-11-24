@@ -1,20 +1,25 @@
 import { Button } from "@/components/ui/button";
-import { FileDown, Smartphone, BookOpen, Box, Layers } from "lucide-react";
+import { FileDown, Smartphone, BookOpen, ScanLine, ClipboardList } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { grades, lessons, subjects } from "@/data/lessons";
 
-const kits = [
-  { grade: "ประถมศึกษาปีที่ 1", subject: "ภาษาไทย", topics: "พยัญชนะ สระ คำพื้นฐาน", color: "from-accent/50 to-muted", border: "border-primary/20", badge: "bg-primary/10 text-primary" },
-  { grade: "ประถมศึกษาปีที่ 2", subject: "วิทยาศาสตร์", topics: "พืช สัตว์ ปรากฏการณ์ธรรมชาติ", color: "from-muted to-accent/60", border: "border-secondary/30", badge: "bg-secondary/15 text-secondary" },
-  { grade: "ประถมศึกษาปีที่ 3", subject: "วิทยาศาสตร์", topics: "โครงสร้างโลก ภูเขาไฟ ระบบสุริยะ", color: "from-accent/40 to-muted", border: "border-primary/25", badge: "bg-accent text-accent-foreground" },
-];
-
+// องค์ประกอบจริงของชุด Printable Kit
 const kitContents = [
-  { icon: Box, label: "AR Marker Cube (PDF)" },
-  { icon: Layers, label: "Flash Cards" },
-  { icon: BookOpen, label: "คู่มือการใช้งาน" },
-  { icon: FileDown, label: "แผนการจัดการเรียนรู้" },
-  { icon: Smartphone, label: "QR Code ดาวน์โหลดแอป" },
+  { icon: ScanLine, label: "การ์ด AR Marker (PDF)", note: "ขนาด A6 · พิมพ์บนกระดาษ A4" },
+  { icon: Smartphone, label: "แอป AR รายบทเรียน", note: "แท็บเล็ต / สมาร์ตโฟน" },
+  { icon: BookOpen, label: "คู่มือการใช้งาน", note: "สำหรับครูผู้สอน" },
+  { icon: ClipboardList, label: "แผนการจัดการเรียนรู้", note: "ครบทุกบทเรียน" },
 ];
+
+const kits = subjects.flatMap((subject) =>
+  grades.map((grade) => ({
+    subject,
+    grade,
+    lessons: lessons.filter((l) => l.subject === subject && l.grade === grade),
+  }))
+);
+
+const gradeLabel = (g: string) => `ประถมศึกษาปีที่ ${g.replace("ป.", "")}`;
 
 const Download = () => (
   <section id="download" className="py-20 lg:py-28">
@@ -28,27 +33,40 @@ const Download = () => (
       {/* Kit contents */}
       <div className="bg-gradient-soft rounded-2xl p-6 lg:p-8 border border-border/60 mb-10">
         <h3 className="font-bold text-center mb-5">ภายในชุด Printable Kit ประกอบด้วย</h3>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          {kitContents.map((k, i) => (
-            <div key={i} className="bg-white rounded-xl p-4 text-center shadow-soft">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {kitContents.map((k) => (
+            <div key={k.label} className="bg-white rounded-xl p-4 text-center shadow-soft">
               <div className="h-10 w-10 mx-auto rounded-lg bg-primary/10 grid place-items-center text-primary mb-2">
                 <k.icon className="h-5 w-5" />
               </div>
-              <div className="text-xs font-semibold">{k.label}</div>
+              <div className="text-sm font-semibold">{k.label}</div>
+              <div className="text-xs text-muted-foreground mt-0.5">{k.note}</div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
-        {kits.map((k, i) => (
-          <div key={i} className={`card-hover bg-gradient-to-br ${k.color} rounded-2xl p-7 border ${k.border} shadow-soft`}>
-            <span className={`inline-block text-xs font-semibold px-3 py-1 rounded-full ${k.badge}`}>{k.grade}</span>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {kits.map((k) => (
+          <div
+            key={`${k.subject}-${k.grade}`}
+            className={`card-hover bg-gradient-to-br ${k.subject === "วิทยาศาสตร์" ? "from-accent/50 to-muted border-primary/20" : "from-muted to-accent/50 border-secondary/30"} rounded-2xl p-7 border shadow-soft flex flex-col`}
+          >
+            <span className={`self-start text-xs font-semibold px-3 py-1 rounded-full ${k.subject === "วิทยาศาสตร์" ? "bg-primary/10 text-primary" : "bg-secondary/15 text-secondary"}`}>
+              {gradeLabel(k.grade)}
+            </span>
             <h3 className="mt-4 text-2xl font-bold">{k.subject}</h3>
-            <p className="mt-2 text-muted-foreground text-sm">{k.topics}</p>
-            <div className="mt-6 space-y-2">
+            <ul className="mt-4 space-y-2.5">
+              {k.lessons.map((l) => (
+                <li key={l.appName} className="flex items-center gap-3">
+                  <img src={l.icon} alt="" width={256} height={256} loading="lazy" className="h-10 w-10 shrink-0 rounded-lg object-cover shadow-soft" />
+                  <span className="text-sm text-foreground/80 leading-snug">{l.title}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-6 space-y-2">
               <Button variant="hero" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "pdf" })}>
-                <FileDown /> ดาวน์โหลด PDF
+                <FileDown /> ดาวน์โหลด AR Marker (PDF)
               </Button>
               <Button variant="soft" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "app" })}>
                 <Smartphone /> ดาวน์โหลดแอป

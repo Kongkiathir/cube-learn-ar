@@ -1,18 +1,3 @@
-import heroImg from "@/assets/hero-cula-ar.jpeg";
-import arEarthCrust from "@/assets/ar-earth-crust.jpg";
-import arMantle from "@/assets/ar-mantle.jpg";
-import arCoreLayers from "@/assets/ar-core-layers.jpg";
-import arOuterCore from "@/assets/ar-outer-core.jpg";
-import arInnerCore from "@/assets/ar-inner-core.jpg";
-import arVolcanoEruption from "@/assets/ar-volcano-eruption.jpg";
-import arVolcanoAsh from "@/assets/ar-volcano-ash.jpg";
-import arVolcanoVent from "@/assets/ar-volcano-vent.jpg";
-import arVolcanoAngle from "@/assets/ar-volcano-angle.jpg";
-import arVolcanoTop from "@/assets/ar-volcano-top.jpg";
-import classroomActiveLearning from "@/assets/classroom-active-learning.jpg";
-import demo1 from "@/assets/demo-1.mov";
-import demo2 from "@/assets/demo-2.mov";
-
 export type TextPair = { title: string; desc: string };
 
 export interface SiteContent {
@@ -24,12 +9,16 @@ export interface SiteContent {
     description: string;
     cta1: string;
     cta2: string;
+    /** เว้นว่างไว้ = ใช้ภาพแท็บเล็ตแสดงบทเรียนจริง (HeroVisual) */
     image: string;
     imageAlt: string;
     stats: { n: string; l: string }[];
   };
   about: {
     eyebrow: string;
+    projectName: string;
+    projectSubtitle: string;
+    support: string;
     title: string;
     titleHighlight: string;
     body: string;
@@ -41,17 +30,14 @@ export interface SiteContent {
     subtitle: string;
     cards: TextPair[];
   };
-  gallery: {
+  how: {
     eyebrow: string;
     title: string;
-    subtitle: string;
-    photos: { src: string; caption: string; alt: string }[];
-  };
-  demo: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    videos: { src: string; title: string; desc: string; caption: string }[];
+    intro: string;
+    steps: TextPair[];
+    videoTitle: string;
+    videoSrc: string;
+    videoCaption: string;
   };
   impact: {
     eyebrow: string;
@@ -63,10 +49,13 @@ export interface SiteContent {
   };
   footer: {
     brand: string;
-    org: string;
-    tagline: string;
+    support: string;
+    copyright: string;
   };
 }
+
+const supportText =
+  "โครงการนี้ได้รับการสนับสนุนจากมูลนิธิสานอนาคตการศึกษา คอนเน็กซ์อีดี และบริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) ร่วมกับคณะครุศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย";
 
 export const defaultContent: SiteContent = {
   hero: {
@@ -76,11 +65,10 @@ export const defaultContent: SiteContent = {
     titleLine3: "เพื่อการศึกษาขั้นพื้นฐาน",
     description:
       "สื่อผสมผสานระหว่างสื่อสิ่งพิมพ์และเทคโนโลยีความเป็นจริงเสริม (AR Hybrid Learning Media) สำหรับรายวิชาภาษาไทย และวิทยาศาสตร์ — เห็น • จับ • สแกน • โต้ตอบ",
-    cta1: "ทดลอง AR ผ่านวิดีโอ",
+    cta1: "ดูวิธีใช้งาน",
     cta2: "ดาวน์โหลดชุดสื่อ",
-    image: heroImg,
-    imageAlt:
-      "สื่อการเรียนรู้ AR จุฬาฯ — นักเรียนใช้แท็บเล็ตสำรวจโมเดลสมอง 3 มิติ ที่มหาวิทยาลัยจุฬาลงกรณ์",
+    image: "",
+    imageAlt: "สื่อการเรียนรู้ AR วิชาวิทยาศาสตร์และภาษาไทย ระดับประถมศึกษาปีที่ 1–3",
     stats: [
       { n: "ป.1–3", l: "ระดับชั้น" },
       { n: "2", l: "รายวิชา" },
@@ -89,14 +77,20 @@ export const defaultContent: SiteContent = {
   },
   about: {
     eyebrow: "เกี่ยวกับโครงการ",
+    projectName:
+      "โครงการพัฒนาสื่อดิจิทัลเพื่อการเรียนรู้เชิงรุกสำหรับนักเรียนประถมศึกษาตอนต้น ระยะที่ 1",
+    projectSubtitle:
+      "ชุดสื่อการเรียนรู้เทคโนโลยีความเป็นจริงเสริม (AR) วิชาภาษาไทยและวิชาวิทยาศาสตร์",
+    support:
+      "โครงการนี้ได้รับการสนับสนุนจากมูลนิธิสานอนาคตการศึกษา คอนเน็กซ์อีดี และบริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) ร่วมกับคณะครุศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย (ดำเนินการโดยภาควิชาเทคโนโลยีและสื่อสารการศึกษา) มีความมุ่งหมายที่จะเสริมสร้างการเรียนรู้เชิงรุกสำหรับนักเรียนประถมศึกษา และช่วยลดภาระงานการเตรียมสอนและการผลิตสื่อของครู อีกทั้งยังสร้างผลงานเชิงนวัตกรรมเทคโนโลยีการศึกษาที่สามารถขยายผลไปยังโรงเรียนอื่น ๆ ได้อย่างกว้างขวาง",
     title: "การเรียนรู้ที่",
     titleHighlight: "เห็นได้ จับได้ และโต้ตอบได้",
     body:
-      "โครงการนี้พัฒนาสื่อการเรียนรู้แบบผสมผสานระหว่างสื่อสิ่งพิมพ์และเทคโนโลยีความเป็นจริงเสริม (AR) สำหรับนักเรียนระดับประถมศึกษาปีที่ 1–3 ในรายวิชาภาษาไทยและวิทยาศาสตร์ เพื่อส่งเสริมการเรียนรู้เชิงรุก (Active Learning) และเชื่อมโยงนามธรรมสู่รูปธรรม ผ่านโมเดล 3 มิติที่นักเรียนสัมผัสและสำรวจได้จริง",
+      "สื่อการเรียนรู้แบบผสมผสานระหว่างสื่อสิ่งพิมพ์และเทคโนโลยีความเป็นจริงเสริม (AR) สำหรับนักเรียนระดับประถมศึกษาปีที่ 1–3 ในรายวิชาภาษาไทยและวิทยาศาสตร์ เพื่อส่งเสริมการเรียนรู้เชิงรุก (Active Learning) และเชื่อมโยงนามธรรมสู่รูปธรรม ผ่านฉากและตัวละคร 3 มิติที่นักเรียนสำรวจและโต้ตอบได้จริง",
     cards: [
-      { title: "AR Marker Cube", desc: "ลูกบาศก์กระดาษพิมพ์เอง แต่ละด้านกระตุ้นโมเดล 3 มิติที่แตกต่างกัน" },
-      { title: "Flash Cards", desc: "บัตรคำและบัตรภาพประกอบ เชื่อมต่อกับสื่อ AR ได้ทันที" },
-      { title: "AR แสดงผล 3 มิติ", desc: "ภาพเคลื่อนไหวพร้อมป้ายคำศัพท์ เช่น Ash, Vent, Core, Mantle" },
+      { title: "AR Marker", desc: "การ์ด Marker ขนาด A6 พิมพ์เองได้บนกระดาษ A4 สแกนแล้วแสดงสื่อ AR ของแต่ละบทเรียน" },
+      { title: "แอป AR รายบทเรียน", desc: "แต่ละบทเรียนมีแอปของตนเอง เช่น Science ป.1 เสียงรอบตัว และ Thai ป.3 มาตรากด" },
+      { title: "AR แสดงผล 3 มิติ", desc: "ฉาก ตัวละคร และวัตถุ 3 มิติ พร้อมเสียงและภาพเคลื่อนไหว" },
       { title: "Active Learning", desc: "นักเรียนมีส่วนร่วม สำรวจ และค้นพบความรู้ด้วยตนเอง" },
     ],
   },
@@ -105,50 +99,38 @@ export const defaultContent: SiteContent = {
     title: "นวัตกรรมต้นทุนต่ำ ขยายผลได้จริง",
     subtitle: "ออกแบบมาให้โรงเรียนทุกขนาดเข้าถึงและนำไปใช้ได้",
     cards: [
-      { title: "AR ภูเขาไฟปะทุ 3 มิติ", desc: "แสดงการปะทุพร้อมป้ายคำศัพท์ Ash, Vent, Lava ฯลฯ" },
-      { title: "โครงสร้างภายในโลก", desc: "Crust • Mantle • Outer Core • Inner Core ในรูปแบบ 3 มิติ" },
-      { title: "พิมพ์ใช้เองได้ (PDF)", desc: "AR Cube + Flash Cards พร้อมพิมพ์บนกระดาษ A4" },
+      {
+        title: "สื่อวิชาวิทยาศาสตร์",
+        desc: "สื่อการเรียนรู้วิชาวิทยาศาสตร์ สำหรับนักเรียนประถมศึกษาปีที่ 1–3 เช่น เรื่อง เสียงรอบตัว สิ่งมีชีวิต ประโยชน์ของพืช",
+      },
+      {
+        title: "สื่อวิชาภาษาไทย",
+        desc: "สื่อการเรียนรู้วิชาภาษาไทย สำหรับนักเรียนประถมศึกษาปีที่ 1–3 เช่น เรื่อง สระใอไม้ม้วน สระไอไม้มลาย ไตรยางศ์ คำราชาศัพท์",
+      },
+      { title: "พิมพ์ใช้เองได้ (PDF)", desc: "AR Marker พร้อมพิมพ์บนกระดาษ A4" },
       { title: "Low-cost Innovation", desc: "ใช้งานได้โดยไม่ต้องใช้อุปกรณ์ราคาแพง" },
-      { title: "Online + Offline", desc: "ใช้ผ่านเว็บ/วิดีโอ หรือพิมพ์ + แอปพลิเคชัน" },
+      {
+        title: "Interactive",
+        desc: "สื่อ AR แบบมีปฏิสัมพันธ์ให้ผู้เรียนได้มีปฏิสัมพันธ์กับเนื้อหา ครูผู้สอนสามารถนำไปประยุกต์ออกแบบแผนการเรียนรู้ที่เหมาะสมกับนักเรียนได้",
+      },
       { title: "ขยายผลระดับประเทศ", desc: "รองรับการนำไปใช้ในสถานศึกษาทั่วประเทศ" },
     ],
   },
-  gallery: {
-    eyebrow: "Classroom Gallery",
-    title: "ตัวอย่างห้องเรียนจริง",
-    subtitle: "ภาพบรรยากาศจริงจากการนำสื่อ AR ไปใช้กับนักเรียน",
-    photos: [
-      { caption: "AR แสดงโลกทั้งใบ — เห็นเปลือกโลก ทวีป และมหาสมุทรแบบ 3 มิติ", alt: "AR โลกแสดงเปลือกโลกและทวีป", src: arEarthCrust },
-      { caption: "ผ่าชั้น Lower Mantle และ Upper Mantle ให้นักเรียนสำรวจ", alt: "AR แสดงชั้น Mantle ของโลก", src: arMantle },
-      { caption: "เจาะลึกถึง Outer Core และ Inner Core พร้อมป้ายกำกับ", alt: "AR แสดง Outer Core และ Inner Core", src: arCoreLayers },
-      { caption: "ภาพระยะใกล้ของแกนชั้นนอกที่หลอมเหลว (Outer Core)", alt: "AR ระยะใกล้ Outer Core", src: arOuterCore },
-      { caption: "Inner Core เรืองแสง — เรียนรู้โครงสร้างภายในโลกอย่างเห็นภาพ", alt: "AR Inner Core เรืองแสง", src: arInnerCore },
-      { caption: "ภูเขาไฟปะทุแบบ AR — เห็นเถ้าภูเขาไฟพุ่งสู่ท้องฟ้า", alt: "AR ภูเขาไฟปะทุ", src: arVolcanoEruption },
-      { caption: "ผ่าโครงสร้างภูเขาไฟ เห็น Vent, Sill และทางเดินของลาวา", alt: "AR ผ่าโครงสร้างภูเขาไฟ", src: arVolcanoVent },
-      { caption: "มุมเฉียงของแบบจำลองภูเขาไฟพร้อมเถ้าภูเขาไฟ (Ash)", alt: "AR ภูเขาไฟมุมเฉียง", src: arVolcanoAsh },
-      { caption: "มองจากด้านบน — ปากปล่องภูเขาไฟและพื้นดินโดยรอบ", alt: "AR ภูเขาไฟมุมบน", src: arVolcanoAngle },
-      { caption: "ภาพรวมการปะทุ — เถ้าและควันลอยตัวเหนือเกาะภูเขาไฟ", alt: "AR ภูเขาไฟภาพรวม", src: arVolcanoTop },
-      { caption: "บรรยากาศห้องเรียน Active Learning", alt: "บรรยากาศห้องเรียน Active Learning สาธิตจุฬาฯ ประถม", src: classroomActiveLearning },
+  how: {
+    eyebrow: "วิธีใช้งาน",
+    title: "จากกระดาษสู่ AR ใน 5 ขั้นตอน",
+    intro:
+      "ครูดาวน์โหลดและพิมพ์การ์ด AR Marker ของบทเรียน ติดตั้งแอป AR บนแท็บเล็ตหรือสมาร์ตโฟน จากนั้นให้นักเรียนส่องกล้องไปที่การ์ด เนื้อหา 3 มิติจะปรากฏขึ้นให้สำรวจและทำกิจกรรมได้ทันที",
+    steps: [
+      { title: "ดาวน์โหลด", desc: "ดาวน์โหลดไฟล์ AR Marker (PDF) และติดตั้งแอป AR ของบทเรียน" },
+      { title: "พิมพ์", desc: "พิมพ์การ์ด Marker ขนาด A6 บนกระดาษ A4 แล้วตัดตามเส้น" },
+      { title: "เปิดแอป", desc: "เปิดแอป AR ของบทเรียนบนแท็บเล็ตหรือสมาร์ตโฟน" },
+      { title: "สแกน", desc: "ถืออุปกรณ์ห่างจากการ์ด 30–50 ซม. เอียงทำมุม 45°–60°" },
+      { title: "เรียนรู้", desc: "สำรวจฉาก 3 มิติ และทำกิจกรรมแบบโต้ตอบ" },
     ],
-  },
-  demo: {
-    eyebrow: "ตัวอย่างการใช้งาน",
-    title: "ทดลอง AR ผ่านวิดีโอ",
-    subtitle: "ดูตัวอย่างการสแกน การโต้ตอบ และการใช้งานในห้องเรียนจริง — พร้อมรองรับคำบรรยายภาษาไทย",
-    videos: [
-      {
-        title: "ตัวอย่างห้องเรียนจริง",
-        desc: "นักเรียนใช้ AR สำรวจโครงสร้างโลกและภูเขาไฟแบบ 3 มิติ",
-        caption: "คำบรรยายภาษาไทย (Thai captions)",
-        src: demo1,
-      },
-      {
-        title: "การโต้ตอบกับโมเดล AR",
-        desc: "สแกน Marker เพื่อดูโมเดลและหมุนสำรวจรอบทิศทาง",
-        caption: "คำบรรยายภาษาไทย (Thai captions)",
-        src: demo2,
-      },
-    ],
+    videoTitle: "วิดีโอตัวอย่างขั้นตอนการใช้งาน",
+    videoSrc: "",
+    videoCaption: "",
   },
   impact: {
     eyebrow: "ผลที่คาดว่าจะได้รับ",
@@ -169,9 +151,9 @@ export const defaultContent: SiteContent = {
     ],
   },
   footer: {
-    brand: "CU-AI Project",
-    org: "ภาควิชาเทคโนโลยีและสื่อสารการศึกษา คณะครุศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย",
-    tagline: "CU-AI · สื่อการเรียนรู้ AR เพื่อการศึกษาขั้นพื้นฐาน",
+    brand: "CU-AR (Primary Ed_Science & Thai) Project",
+    support: supportText,
+    copyright: "Copyright 2026 CONNEXT ED. All rights reserved.",
   },
 };
 
@@ -209,9 +191,9 @@ export const contentSchema: SectionDef[] = [
       { key: "titleLine2", label: "หัวเรื่องบรรทัดที่ 2 (ไล่สี)", type: "text" },
       { key: "titleLine3", label: "หัวเรื่องบรรทัดที่ 3", type: "text" },
       { key: "description", label: "คำโปรย", type: "textarea" },
-      { key: "cta1", label: "ปุ่มที่ 1", type: "text" },
-      { key: "cta2", label: "ปุ่มที่ 2", type: "text" },
-      { key: "image", label: "ภาพหลัก", type: "image" },
+      { key: "cta1", label: "ปุ่มที่ 1 (ไปที่วิธีใช้งาน)", type: "text" },
+      { key: "cta2", label: "ปุ่มที่ 2 (ไปที่ดาวน์โหลด)", type: "text" },
+      { key: "image", label: "ภาพหลัก (เว้นว่าง = ใช้ภาพแท็บเล็ตแสดงบทเรียนจริง)", type: "image" },
       { key: "imageAlt", label: "คำอธิบายภาพ (alt)", type: "text" },
     ],
     lists: [
@@ -231,6 +213,9 @@ export const contentSchema: SectionDef[] = [
     label: "เกี่ยวกับโครงการ",
     fields: [
       { key: "eyebrow", label: "หัวข้อย่อยด้านบน", type: "text" },
+      { key: "projectName", label: "ชื่อโครงการ", type: "textarea" },
+      { key: "projectSubtitle", label: "ชื่อชุดสื่อ", type: "textarea" },
+      { key: "support", label: "ข้อความผู้สนับสนุนโครงการ", type: "textarea" },
       { key: "title", label: "หัวเรื่อง", type: "text" },
       { key: "titleHighlight", label: "หัวเรื่อง (ข้อความเน้นสี)", type: "text" },
       { key: "body", label: "เนื้อหา", type: "textarea" },
@@ -268,44 +253,24 @@ export const contentSchema: SectionDef[] = [
     ],
   },
   {
-    key: "demo",
-    label: "วิดีโอตัวอย่าง (Demo)",
+    key: "how",
+    label: "วิธีใช้งาน",
     fields: [
       { key: "eyebrow", label: "หัวข้อย่อยด้านบน", type: "text" },
       { key: "title", label: "หัวเรื่อง", type: "text" },
-      { key: "subtitle", label: "คำโปรย", type: "text" },
+      { key: "intro", label: "คำอธิบายอย่างย่อ", type: "textarea" },
+      { key: "videoTitle", label: "หัวข้อวิดีโอ", type: "text" },
+      { key: "videoSrc", label: "วิดีโอตัวอย่างขั้นตอน (เว้นว่าง = ไม่แสดงวิดีโอ)", type: "video" },
+      { key: "videoCaption", label: "คำอธิบายใต้วิดีโอ", type: "text" },
     ],
     lists: [
       {
-        key: "videos",
-        label: "รายการวิดีโอ",
-        addLabel: "เพิ่มวิดีโอ",
+        key: "steps",
+        label: "ขั้นตอน",
+        addLabel: "เพิ่มขั้นตอน",
         fields: [
-          { key: "src", label: "ไฟล์วิดีโอ", type: "video" },
-          { key: "title", label: "ชื่อวิดีโอ", type: "text" },
+          { key: "title", label: "ชื่อขั้นตอน", type: "text" },
           { key: "desc", label: "รายละเอียด", type: "textarea" },
-          { key: "caption", label: "ข้อความคำบรรยาย", type: "text" },
-        ],
-      },
-    ],
-  },
-  {
-    key: "gallery",
-    label: "แกลเลอรีห้องเรียน",
-    fields: [
-      { key: "eyebrow", label: "หัวข้อย่อยด้านบน", type: "text" },
-      { key: "title", label: "หัวเรื่อง", type: "text" },
-      { key: "subtitle", label: "คำโปรย", type: "text" },
-    ],
-    lists: [
-      {
-        key: "photos",
-        label: "รูปภาพ",
-        addLabel: "เพิ่มรูปภาพ",
-        fields: [
-          { key: "src", label: "ไฟล์ภาพ", type: "image" },
-          { key: "caption", label: "คำบรรยายใต้ภาพ", type: "textarea" },
-          { key: "alt", label: "คำอธิบายภาพ (alt)", type: "text" },
         ],
       },
     ],
@@ -343,8 +308,8 @@ export const contentSchema: SectionDef[] = [
     label: "ส่วนท้ายเว็บ (Footer)",
     fields: [
       { key: "brand", label: "ชื่อโครงการ", type: "text" },
-      { key: "org", label: "หน่วยงาน", type: "text" },
-      { key: "tagline", label: "ข้อความลิขสิทธิ์", type: "text" },
+      { key: "support", label: "ข้อความผู้สนับสนุน", type: "textarea" },
+      { key: "copyright", label: "ข้อความลิขสิทธิ์", type: "text" },
     ],
     lists: [],
   },

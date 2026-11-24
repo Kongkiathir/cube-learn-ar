@@ -12,6 +12,7 @@ import AdminLogin from "./pages/AdminLogin.tsx";
 import AdminDashboard from "./pages/AdminDashboard.tsx";
 import AdminDebug from "./pages/AdminDebug.tsx";
 import ContentEditor from "./pages/admin/ContentEditor.tsx";
+import Review from "./pages/Review.tsx";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/accessibility-report" element={<AccessibilityReport />} />
+            <Route path="/review" element={<Review />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/debug" element={<AdminDebug />} />

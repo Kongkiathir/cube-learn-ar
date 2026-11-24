@@ -14,8 +14,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
-        sans: ["'Inter'", "system-ui", "sans-serif"],
+        // หัวข้อขนาดใหญ่: Noto Sans Thai (ตามที่แหล่งทุนกำหนด)
+        display: ["'Noto Sans Thai'", "system-ui", "sans-serif"],
+        // ข้อความทั่วไป: ฟอนต์จุฬาฯ หัวกลม ('Chula Rounded' — ประกาศ @font-face ใน index.css เมื่อได้ไฟล์ฟอนต์)
+        // ระหว่างนี้ใช้ Noto Sans Thai Looped (หัวกลม) แทน
+        sans: ["'Chula Rounded'", "'Noto Sans Thai Looped'", "'Noto Sans Thai'", "system-ui", "sans-serif"],
       },
       colors: {
         "primary-glow": "hsl(var(--primary-glow))",
