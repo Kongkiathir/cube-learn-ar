@@ -1,10 +1,21 @@
-/*
-  ฟอนต์จุฬาฯ หัวกลม: วางไฟล์ไว้ที่ public/fonts/ แล้วเปิดใช้ @font-face ด้านล่าง
-  (ชื่อ family "Chula Rounded" ถูกอ้างไว้แล้วใน tailwind.config.ts → fontFamily.sans)
-
-  @font-face { font-family: "Chula Rounded"; src: url("/fonts/chula-rounded-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Chula Rounded"; src: url("/fonts/chula-rounded-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-*/
+/* ฟอนต์จุฬาฯ หัวกลม (Chula Charas New) — ใช้กับข้อความทั่วไปทั้งเว็บ
+   ตัวอักษรของฟอนต์นี้เล็กกว่าฟอนต์ทั่วไป จึงขยายด้วย size-adjust ให้อ่านง่ายเท่าเดิม */
+@font-face {
+  font-family: "Chula Charas New";
+  src: url("/fonts/chula-charas-new-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+}
+@font-face {
+  font-family: "Chula Charas New";
+  src: url("/fonts/chula-charas-new-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+}
 
 @tailwind base;
 @tailwind components;
