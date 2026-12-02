@@ -71,8 +71,8 @@ const Download = () => (
               <Button variant="soft" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "app" })}>
                 <Smartphone /> ดาวน์โหลดแอป
               </Button>
-              <Button variant="ghost" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "guide" })}>
-                <BookOpen /> คู่มือครู
+              <Button variant="ghost" size="sm" className="w-full justify-start h-auto min-h-9 py-2 whitespace-normal text-left" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "guide" })}>
+                <BookOpen /> แผนการจัดการเรียนรู้บูรณาการสื่อ AR
               </Button>
             </div>
           </div>
