@@ -68,6 +68,9 @@ const Download = () => (
         <p className="text-sm font-semibold text-primary uppercase tracking-wider">ดาวน์โหลดชุดสื่อ (Printable Kit)</p>
         <h2 className="mt-3 text-3xl lg:text-5xl font-bold">ชุดสื่อพร้อมใช้สำหรับครู</h2>
         <p className="mt-5 text-lg text-muted-foreground">เลือกระดับชั้นและรายวิชา ดาวน์โหลด พิมพ์ และนำไปสอนได้ทันที</p>
+        <a href="#guide" className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">
+          ใช้งานครั้งแรก? ดูคู่มือการใช้งานแอป
+        </a>
       </div>
 
       {/* Kit contents */}
