@@ -18,7 +18,7 @@ const About = () => {
             {c.support}
           </p>
           <div className="mt-8 flex justify-center">
-            <PartnerLogos heightClass="h-10 sm:h-12" />
+            <PartnerLogos className="h-14 sm:h-20" />
           </div>
         </div>
 

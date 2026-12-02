@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { PartnerLogosCombined } from "@/components/site/PartnerLogos";
+import PartnerLogos from "@/components/site/PartnerLogos";
 
 const links = [
   { href: "#about", label: "เกี่ยวกับโครงการ" },
@@ -18,7 +18,7 @@ const Navbar = () => {
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-lg bg-background/85 border-b border-border/60">
       <nav className="container flex h-16 lg:h-20 items-center justify-between gap-4">
         <a href="#" aria-label="กลับไปด้านบน" className="shrink-0">
-          <PartnerLogosCombined className="h-10 sm:h-11 lg:h-14" />
+          <PartnerLogos className="h-10 sm:h-11 lg:h-14" />
         </a>
         <div className="hidden xl:flex items-center gap-6">
           {links.map((l) => (

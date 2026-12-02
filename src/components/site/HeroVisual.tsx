@@ -17,7 +17,7 @@ const HeroVisual = () => (
     <div className="relative rounded-[2rem] bg-foreground p-2.5 sm:p-3 shadow-elegant">
       <div className="rounded-[1.5rem] overflow-hidden bg-background">
         <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-white border-b border-border/60">
-          <PartnerLogos heightClass="h-5 sm:h-7" className="gap-2 sm:gap-3" />
+          <PartnerLogos className="h-7 sm:h-9 min-w-0" />
           <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary">AR</span>
         </div>
         <div className="p-4 sm:p-5 bg-gradient-soft">
