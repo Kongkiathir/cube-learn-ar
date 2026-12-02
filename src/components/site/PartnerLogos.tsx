@@ -1,6 +1,7 @@
 import facultyLogo from "@/assets/logos/faculty-of-education-chula.png";
 import connextLogo from "@/assets/logos/connext-ed.png";
 import cpfLogo from "@/assets/logos/cpf.png";
+import partnersCombined from "@/assets/logos/partners-combined.webp";
 import { cn } from "@/lib/utils";
 
 // ลำดับตามที่แหล่งทุนกำหนด: (1) คณะครุศาสตร์ จุฬาฯ (2) มูลนิธิสานอนาคตการศึกษา (3) CPF
@@ -34,6 +35,19 @@ const PartnerLogos = ({ heightClass = "h-10", className, divider = true }: Props
       </div>
     ))}
   </div>
+);
+
+// ภาพรวม 3 โลโก้ในไฟล์เดียว (Logo_EDU_EN connext cpf.png จากแหล่งทุน) ใช้ที่หัวเว็บและท้ายเว็บ
+export const PartnerLogosCombined = ({ className }: { className?: string }) => (
+  <img
+    src={partnersCombined}
+    alt={partnerLogos.map((l) => l.alt).join(" · ")}
+    width={1077}
+    height={200}
+    className={cn("w-auto object-contain", className)}
+    loading="eager"
+    decoding="async"
+  />
 );
 
 export default PartnerLogos;
