@@ -21,6 +21,12 @@ import thP3Reading from "@/assets/lessons/th-p3-reading.webp";
 export type Subject = "วิทยาศาสตร์" | "ภาษาไทย";
 export type Grade = "ป.1" | "ป.2" | "ป.3";
 
+/** ลิงก์ร้านแอปและภาพ QR Code ของแอปหนึ่งแพลตฟอร์ม */
+export interface AppLink {
+  url: string;
+  qr: string;
+}
+
 export interface Lesson {
   subject: Subject;
   grade: Grade;
@@ -28,27 +34,48 @@ export interface Lesson {
   /** ชื่อแอปตามรูปแบบที่แหล่งทุนกำหนด: ชื่อวิชาภาษาอังกฤษ ชั้น ชื่อบท */
   appName: string;
   icon: string;
+  android: AppLink;
+  /** ยังไม่มีแอป iOS: เมื่อพร้อมให้ใส่ { url, qr } หน้าเว็บจะแสดงแทนช่อง "เร็ว ๆ นี้" เอง */
+  ios?: AppLink;
+  marker: MarkerPdf;
 }
 
+/** การ์ด AR Marker (PDF): url = ไฟล์ใน public/markers, name = ชื่อไฟล์เดิมจากทีมผลิตที่ผู้ใช้จะได้ตอนดาวน์โหลด */
+export interface MarkerPdf {
+  url: string;
+  name: string;
+}
+
+// เก็บไฟล์บนเว็บด้วยชื่อรหัสบทเรียน (ส่วนก่อน "_" แรกของชื่อเดิม เช่น 10302.pdf) เลี่ยงปัญหาชื่อไฟล์ภาษาไทยใน URL
+const marker = (name: string): MarkerPdf => ({ url: `/markers/${name.split("_")[0]}.pdf`, name });
+
+// QR Code จาก Google Sheet ของโครงการ ตั้งชื่อไฟล์ตามรหัสแอป เช่น sci1_1.png = com.archula.sci1_1
+const qrImages = import.meta.glob<string>("../assets/qr/*.png", { eager: true, import: "default" });
+
+const android = (id: string): AppLink => ({
+  url: `https://play.google.com/store/apps/details?id=com.archula.${id}`,
+  qr: qrImages[`../assets/qr/${id}.png`],
+});
+
 export const lessons: Lesson[] = [
-  { subject: "วิทยาศาสตร์", grade: "ป.1", title: "ร่างกายของสัตว์", appName: "Science ป.1 ร่างกายของสัตว์", icon: sciP1AnimalBody },
-  { subject: "วิทยาศาสตร์", grade: "ป.1", title: "บริเวณที่สัตว์อาศัยอยู่", appName: "Science ป.1 บริเวณที่สัตว์อาศัยอยู่", icon: sciP1Habitat },
-  { subject: "วิทยาศาสตร์", grade: "ป.1", title: "เสียงรอบตัว", appName: "Science ป.1 เสียงรอบตัว", icon: sciP1Sound },
-  { subject: "วิทยาศาสตร์", grade: "ป.2", title: "สิ่งมีชีวิต", appName: "Science ป.2 สิ่งมีชีวิต", icon: sciP2LivingThings },
-  { subject: "วิทยาศาสตร์", grade: "ป.2", title: "ประโยชน์ของพืช", appName: "Science ป.2 ประโยชน์ของพืช", icon: sciP2PlantBenefits },
-  { subject: "วิทยาศาสตร์", grade: "ป.2", title: "ส่วนประกอบของดิน", appName: "Science ป.2 ส่วนประกอบของดิน", icon: sciP2Soil },
-  { subject: "วิทยาศาสตร์", grade: "ป.3", title: "Life Cycle", appName: "Science ป.3 Life Cycle", icon: sciP3LifeCycle },
-  { subject: "วิทยาศาสตร์", grade: "ป.3", title: "Natural vs Man-made", appName: "Science ป.3 Natural vs Manmade", icon: sciP3NaturalManmade },
-  { subject: "วิทยาศาสตร์", grade: "ป.3", title: "How Electricity is Generated", appName: "Science ป.3 How Electricity is Generated", icon: sciP3Electricity },
-  { subject: "ภาษาไทย", grade: "ป.1", title: "สระใอ ไม้ม้วน และสระไอ ไม้มลาย", appName: "Thai ป.1 สระใอ ไม้ม้วน สระไอ ไม้มลาย", icon: thP1SaraAi },
-  { subject: "ภาษาไทย", grade: "ป.1", title: "มาตราตัวสะกด แม่กด", appName: "Thai ป.1 แม่กด", icon: thP1MaeKod },
-  { subject: "ภาษาไทย", grade: "ป.1", title: "วรรณคดีลำนำ เรื่อง มาเล่นกันไหม", appName: "Thai ป.1 มาเล่นกันไหม", icon: thP1Play },
-  { subject: "ภาษาไทย", grade: "ป.2", title: "ไตรยางศ์", appName: "Thai ป.2 ไตรยางศ์", icon: thP2Triyang },
-  { subject: "ภาษาไทย", grade: "ป.2", title: "การผันวรรณยุกต์อักษรสูง", appName: "Thai ป.2 การผันวรรณยุกต์อักษรสูง", icon: thP2Tone },
-  { subject: "ภาษาไทย", grade: "ป.2", title: "ภาษาไทยมาตรฐานและภาษาถิ่น", appName: "Thai ป.2 ภาษาไทยมาตรฐานและภาษาถิ่น", icon: thP2Dialect },
-  { subject: "ภาษาไทย", grade: "ป.3", title: "มาตรากด", appName: "Thai ป.3 มาตรากด", icon: thP3MatraKod },
-  { subject: "ภาษาไทย", grade: "ป.3", title: "คำราชาศัพท์", appName: "Thai ป.3 คำราชาศัพท์", icon: thP3RoyalWords },
-  { subject: "ภาษาไทย", grade: "ป.3", title: "อ่านจับใจความ เรื่องปฏิบัติการสายลับจิ๋ว", appName: "Thai ป.3 การอ่าน", icon: thP3Reading },
+  { subject: "วิทยาศาสตร์", grade: "ป.1", title: "ร่างกายของสัตว์", appName: "Science ป.1 ร่างกายของสัตว์", icon: sciP1AnimalBody, android: android("sci1_1"), marker: marker("20101_Template A4_ เรื่องลักษณะและหน้าที่ของส่วนต่าง ๆ ของร่างกายสัตว์.pdf") },
+  { subject: "วิทยาศาสตร์", grade: "ป.1", title: "บริเวณที่สัตว์อาศัยอยู่", appName: "Science ป.1 บริเวณที่สัตว์อาศัยอยู่", icon: sciP1Habitat, android: android("sci1_2"), marker: marker("20102_Template A4_บริเวณที่สัตว์อาศัยอยู่.pdf") },
+  { subject: "วิทยาศาสตร์", grade: "ป.1", title: "เสียงรอบตัว", appName: "Science ป.1 เสียงรอบตัว", icon: sciP1Sound, android: android("sci1_3"), marker: marker("20103_Template A4_เรียงรอบตัว.pdf") },
+  { subject: "วิทยาศาสตร์", grade: "ป.2", title: "สิ่งมีชีวิต", appName: "Science ป.2 สิ่งมีชีวิต", icon: sciP2LivingThings, android: android("sci2_1"), marker: marker("20203_Template A4_เรื่องสิ่งมีชีวิต และสิ่งไม่มีชีวิต.pdf") },
+  { subject: "วิทยาศาสตร์", grade: "ป.2", title: "ประโยชน์ของพืช", appName: "Science ป.2 ประโยชน์ของพืช", icon: sciP2PlantBenefits, android: android("sci2_2"), marker: marker("20201_Template A4_ประโยชน์ของพืช.pdf") },
+  { subject: "วิทยาศาสตร์", grade: "ป.2", title: "ส่วนประกอบของดิน", appName: "Science ป.2 ส่วนประกอบของดิน", icon: sciP2Soil, android: android("sci2_3"), marker: marker("20202_Template A4_ส่วนประกอบของดิน.pdf") },
+  { subject: "วิทยาศาสตร์", grade: "ป.3", title: "Life Cycle", appName: "Science ป.3 Life Cycle", icon: sciP3LifeCycle, android: android("sci3_1"), marker: marker("20301_Template A4_Life Cycle.pdf") },
+  { subject: "วิทยาศาสตร์", grade: "ป.3", title: "Natural vs Man-made", appName: "Science ป.3 Natural vs Manmade", icon: sciP3NaturalManmade, android: android("sci3_2"), marker: marker("20302_Template A4_Natural VS Man made.pdf") },
+  { subject: "วิทยาศาสตร์", grade: "ป.3", title: "How Electricity is Generated", appName: "Science ป.3 How Electricity is Generated", icon: sciP3Electricity, android: android("sci3_3"), marker: marker("20303_Template A4_How electricity generated.pdf") },
+  { subject: "ภาษาไทย", grade: "ป.1", title: "สระใอ ไม้ม้วน และสระไอ ไม้มลาย", appName: "Thai ป.1 สระใอ ไม้ม้วน สระไอ ไม้มลาย", icon: thP1SaraAi, android: android("th1_1"), marker: marker("10101_Template A4_สระ สระใอ ไม้ม้วน สระไอ ไม้มลาย.pdf") },
+  { subject: "ภาษาไทย", grade: "ป.1", title: "มาตราตัวสะกด แม่กด", appName: "Thai ป.1 แม่กด", icon: thP1MaeKod, android: android("th1_2"), marker: marker("10102_Template A4_มาตราตัวสะกด มาตรากด.pdf") },
+  { subject: "ภาษาไทย", grade: "ป.1", title: "วรรณคดีลำนำ เรื่อง มาเล่นกันไหม", appName: "Thai ป.1 มาเล่นกันไหม", icon: thP1Play, android: android("th1_3"), marker: marker("10103_Template A4_วรรณคดีลำนำ บทที่ 2 เรื่อง มาเล่นกันไหม.pdf") },
+  { subject: "ภาษาไทย", grade: "ป.2", title: "ไตรยางศ์", appName: "Thai ป.2 ไตรยางศ์", icon: thP2Triyang, android: android("th2_1"), marker: marker("10201_Template A4_ไตรยางศ์.pdf") },
+  { subject: "ภาษาไทย", grade: "ป.2", title: "การผันวรรณยุกต์อักษรสูง", appName: "Thai ป.2 การผันวรรณยุกต์อักษรสูง", icon: thP2Tone, android: android("th2_2"), marker: marker("10202_Template A4_การผันวรรณยุกต์อักษรสูง.pdf") },
+  { subject: "ภาษาไทย", grade: "ป.2", title: "ภาษาไทยมาตรฐานและภาษาถิ่น", appName: "Thai ป.2 ภาษาไทยมาตรฐานและภาษาถิ่น", icon: thP2Dialect, android: android("th2_3"), marker: marker("10203_Template A4_ภาษาไทยมาตรฐานและภาษาถิ่น.pdf") },
+  { subject: "ภาษาไทย", grade: "ป.3", title: "มาตรากด", appName: "Thai ป.3 มาตรากด", icon: thP3MatraKod, android: android("th3_1"), marker: marker("10301_Template A4_มาตรากด.pdf") },
+  { subject: "ภาษาไทย", grade: "ป.3", title: "คำราชาศัพท์", appName: "Thai ป.3 คำราชาศัพท์", icon: thP3RoyalWords, android: android("th3_2"), marker: marker("10302_Template A4 _คำราชาศัพท์ (หมวดร่างกาย + ของใช้).pdf") },
+  { subject: "ภาษาไทย", grade: "ป.3", title: "อ่านจับใจความ เรื่องปฏิบัติการสายลับจิ๋ว", appName: "Thai ป.3 การอ่าน", icon: thP3Reading, android: android("th3_3"), marker: marker("10303_Template A4_อ่านจับใจความ เรื่องปฏิบัติการสายลับจิ๋ว.pdf") },
 ];
 
 export const grades: Grade[] = ["ป.1", "ป.2", "ป.3"];

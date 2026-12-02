@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { FileDown, Smartphone, BookOpen, ScanLine, ClipboardList } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { grades, lessons, subjects } from "@/data/lessons";
+import { grades, lessons, subjects, type AppLink, type Lesson } from "@/data/lessons";
 
 // องค์ประกอบจริงของชุด Printable Kit
 const kitContents = [
@@ -20,6 +21,45 @@ const kits = subjects.flatMap((subject) =>
 );
 
 const gradeLabel = (g: string) => `ประถมศึกษาปีที่ ${g.replace("ป.", "")}`;
+
+// ดาวน์โหลด PDF ทุกบทเรียนในการ์ด เว้นจังหวะทีละไฟล์ เพราะเบราว์เซอร์มักรับแค่ไฟล์แรกถ้าสั่งพร้อมกัน
+const downloadMarkers = (ls: Lesson[]) =>
+  ls.forEach((l, i) =>
+    setTimeout(() => {
+      const a = document.createElement("a");
+      a.href = l.marker.url;
+      a.download = l.marker.name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+    }, i * 800)
+  );
+
+// ช่อง QR + ลิงก์ของแต่ละแพลตฟอร์ม ถ้ายังไม่มีแอป (iOS) แสดงช่องว่าง "เร็ว ๆ นี้"
+const StoreTile = ({ platform, app, lesson }: { platform: "Android" | "iOS"; app?: AppLink; lesson: Lesson }) => (
+  <div className="rounded-xl border border-border/60 bg-white p-3 flex flex-col items-center gap-2 text-center">
+    <span className="text-xs font-semibold text-muted-foreground">{platform}</span>
+    {app ? (
+      <>
+        <img src={app.qr} alt={`QR Code ดาวน์โหลดแอป ${lesson.title} (${platform})`} width={330} height={330} loading="lazy" className="h-28 w-28" />
+        <a
+          href={app.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+          onClick={() => trackEvent("app_store_click", { kit: lesson.subject, grade: lesson.grade, lesson: lesson.appName, platform })}
+        >
+          ดาวน์โหลดแอป
+        </a>
+      </>
+    ) : (
+      <>
+        <div className="h-28 w-28 rounded-lg border-2 border-dashed border-border grid place-items-center text-xs text-muted-foreground">เร็ว ๆ นี้</div>
+        <span className="text-sm text-muted-foreground">ยังไม่เปิดให้ดาวน์โหลด</span>
+      </>
+    )}
+  </div>
+);
 
 const Download = () => (
   <section id="download" className="py-20 lg:py-28">
@@ -65,12 +105,36 @@ const Download = () => (
               ))}
             </ul>
             <div className="mt-auto pt-6 space-y-2">
-              <Button variant="hero" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "pdf" })}>
+              <Button variant="hero" size="sm" className="w-full justify-start" onClick={() => { trackEvent("download", { kit: k.subject, grade: k.grade, type: "pdf" }); downloadMarkers(k.lessons); }}>
                 <FileDown /> ดาวน์โหลด AR Marker (PDF)
               </Button>
-              <Button variant="soft" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "app" })}>
-                <Smartphone /> ดาวน์โหลดแอป
-              </Button>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="soft" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "app" })}>
+                    <Smartphone /> ดาวน์โหลดแอป
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl">
+                  <DialogHeader>
+                    <DialogTitle>ดาวน์โหลดแอป · {k.subject} {k.grade}</DialogTitle>
+                    <DialogDescription>สแกน QR Code ด้วยแท็บเล็ตหรือสมาร์ตโฟน หรือกด "ดาวน์โหลดแอป" ของแต่ละบทเรียน</DialogDescription>
+                  </DialogHeader>
+                  <ul className="divide-y divide-border/60">
+                    {k.lessons.map((l) => (
+                      <li key={l.appName} className="py-4 first:pt-0 last:pb-0">
+                        <div className="flex items-center gap-3">
+                          <img src={l.icon} alt="" width={256} height={256} loading="lazy" className="h-10 w-10 shrink-0 rounded-lg object-cover shadow-soft" />
+                          <span className="font-semibold leading-snug">{l.title}</span>
+                        </div>
+                        <div className="mt-3 grid grid-cols-2 gap-3">
+                          <StoreTile platform="Android" app={l.android} lesson={l} />
+                          <StoreTile platform="iOS" app={l.ios} lesson={l} />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </DialogContent>
+              </Dialog>
               <Button variant="ghost" size="sm" className="w-full justify-start h-auto min-h-9 py-2 whitespace-normal text-left" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "guide" })}>
                 <BookOpen /> แผนการจัดการเรียนรู้บูรณาการสื่อ AR
               </Button>
