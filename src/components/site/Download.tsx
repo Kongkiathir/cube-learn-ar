@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { FileDown, Smartphone, BookOpen, ScanLine, ClipboardList } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { grades, lessons, subjects, type AppLink, type Lesson } from "@/data/lessons";
+import { grades, lessonPlan, lessons, subjects, type AppLink, type Lesson } from "@/data/lessons";
 
 // องค์ประกอบจริงของชุด Printable Kit
 const kitContents = [
@@ -17,6 +17,7 @@ const kits = subjects.flatMap((subject) =>
     subject,
     grade,
     lessons: lessons.filter((l) => l.subject === subject && l.grade === grade),
+    plan: lessonPlan(subject, grade),
   }))
 );
 
@@ -138,8 +139,10 @@ const Download = () => (
                   </ul>
                 </DialogContent>
               </Dialog>
-              <Button variant="ghost" size="sm" className="w-full justify-start h-auto min-h-9 py-2 whitespace-normal text-left" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "guide" })}>
-                <BookOpen /> แผนการจัดการเรียนรู้บูรณาการสื่อ AR
+              <Button asChild variant="ghost" size="sm" className="w-full justify-start h-auto min-h-9 py-2 whitespace-normal text-left">
+                <a href={k.plan.url} download={k.plan.name} onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "guide" })}>
+                  <BookOpen /> แผนการจัดการเรียนรู้บูรณาการสื่อ AR
+                </a>
               </Button>
             </div>
           </div>

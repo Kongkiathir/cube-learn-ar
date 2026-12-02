@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { lessons } from "@/data/lessons";
+import { grades, lessonPlan, lessons, subjects } from "@/data/lessons";
 
 describe("lessons app links", () => {
   it("every lesson has a unique Google Play link and its own QR image", () => {
@@ -24,5 +24,12 @@ describe("lessons app links", () => {
       expect(l.marker.name.startsWith(`${code}_`)).toBe(true);
       expect(existsSync(`public${l.marker.url}`), `${l.marker.url} missing`).toBe(true);
     }
+  });
+
+  it("every subject and grade has its own lesson plan PDF", () => {
+    const plans = subjects.flatMap((s) => grades.map((g) => lessonPlan(s, g)));
+    expect(new Set(plans.map((p) => p.url)).size).toBe(6);
+    for (const p of plans) expect(existsSync(`public${p.url}`), `${p.url} missing`).toBe(true);
+    expect(lessonPlan("วิทยาศาสตร์", "ป.1")).toEqual({ url: "/lesson-plans/sci1.pdf", name: "Lesson plan วิทย์ ป.1 แผนAและB.pdf" });
   });
 });

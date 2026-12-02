@@ -49,6 +49,12 @@ export interface MarkerPdf {
 // เก็บไฟล์บนเว็บด้วยชื่อรหัสบทเรียน (ส่วนก่อน "_" แรกของชื่อเดิม เช่น 10302.pdf) เลี่ยงปัญหาชื่อไฟล์ภาษาไทยใน URL
 const marker = (name: string): MarkerPdf => ({ url: `/markers/${name.split("_")[0]}.pdf`, name });
 
+/** แผนการจัดการเรียนรู้ (แผน A และ B ครบ 3 บท) 1 ไฟล์ต่อวิชาต่อชั้น ใน public/lesson-plans ดาวน์โหลดออกมาเป็นชื่อไฟล์เดิม */
+export const lessonPlan = (subject: Subject, grade: Grade): MarkerPdf => {
+  const [code, label] = subject === "ภาษาไทย" ? ["th", "ภาษาไทย"] : ["sci", "วิทย์"];
+  return { url: `/lesson-plans/${code}${grade.slice(-1)}.pdf`, name: `Lesson plan ${label} ${grade} แผนAและB.pdf` };
+};
+
 // QR Code จาก Google Sheet ของโครงการ ตั้งชื่อไฟล์ตามรหัสแอป เช่น sci1_1.png = com.archula.sci1_1
 const qrImages = import.meta.glob<string>("../assets/qr/*.png", { eager: true, import: "default" });
 
