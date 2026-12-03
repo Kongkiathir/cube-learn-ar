@@ -8,7 +8,7 @@ import { grades, lessonPlan, lessons, subjects, type AppLink, type Lesson } from
 // องค์ประกอบจริงของชุด Printable Kit
 const kitContents = [
   { icon: ScanLine, label: "การ์ด AR Marker (PDF)", note: "ขนาด A6 · พิมพ์บนกระดาษ A4" },
-  { icon: Smartphone, label: "แอป AR รายบทเรียน", note: "แท็บเล็ต / สมาร์ตโฟน" },
+  { icon: Smartphone, label: "แอปพลิเคชัน AR รายบทเรียน", note: "แท็บเล็ต / สมาร์ตโฟน" },
   { icon: BookOpen, label: "คู่มือการใช้งาน", note: "สำหรับครูผู้สอน" },
   { icon: ClipboardList, label: "แผนการจัดการเรียนรู้", note: "ครบทุกบทเรียน" },
 ];
@@ -30,7 +30,7 @@ const StoreTile = ({ platform, app, lesson }: { platform: "Android" | "iOS"; app
     <span className="text-xs font-semibold text-muted-foreground">{platform}</span>
     {app ? (
       <>
-        <img src={app.qr} alt={`QR Code ดาวน์โหลดแอป ${lesson.title} (${platform})`} width={330} height={330} loading="lazy" className="h-28 w-28" />
+        <img src={app.qr} alt={`QR Code ดาวน์โหลดแอปพลิเคชัน ${lesson.title} (${platform})`} width={330} height={330} loading="lazy" className="h-28 w-28" />
         <a
           href={app.url}
           target="_blank"
@@ -38,7 +38,7 @@ const StoreTile = ({ platform, app, lesson }: { platform: "Android" | "iOS"; app
           className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
           onClick={() => trackEvent("app_store_click", { kit: lesson.subject, grade: lesson.grade, lesson: lesson.appName, platform })}
         >
-          ดาวน์โหลดแอป
+          ดาวน์โหลดแอปพลิเคชัน
         </a>
       </>
     ) : (
@@ -58,7 +58,7 @@ const Download = () => (
         <h2 className="mt-3 text-3xl lg:text-5xl font-bold">ชุดสื่อพร้อมใช้สำหรับครู</h2>
         <p className="mt-5 text-lg text-muted-foreground">เลือกระดับชั้นและรายวิชา ดาวน์โหลด พิมพ์ และนำไปสอนได้ทันที</p>
         <a href="#guide" className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">
-          ใช้งานครั้งแรก? ดูคู่มือการใช้งานแอป
+          ใช้งานครั้งแรก? ดูคู่มือการใช้งานแอปพลิเคชัน
         </a>
       </div>
 
@@ -109,13 +109,13 @@ const Download = () => (
               <Dialog>
                 <DialogTrigger asChild>
                   <Button variant="soft" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "app" })}>
-                    <Smartphone /> ดาวน์โหลดแอป
+                    <Smartphone /> ดาวน์โหลดแอปพลิเคชัน
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl">
                   <DialogHeader>
-                    <DialogTitle>ดาวน์โหลดแอป · {k.subject} {k.grade}</DialogTitle>
-                    <DialogDescription>สแกน QR Code ด้วยแท็บเล็ตหรือสมาร์ตโฟน หรือกด "ดาวน์โหลดแอป" ของแต่ละบทเรียน</DialogDescription>
+                    <DialogTitle>ดาวน์โหลดแอปพลิเคชัน · {k.subject} {k.grade}</DialogTitle>
+                    <DialogDescription>สแกน QR Code ด้วยแท็บเล็ตหรือสมาร์ตโฟน หรือกด "ดาวน์โหลดแอปพลิเคชัน" ของแต่ละบทเรียน</DialogDescription>
                   </DialogHeader>
                   <ul className="divide-y divide-border/60">
                     {k.lessons.map((l) => (
