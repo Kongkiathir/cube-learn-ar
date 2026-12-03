@@ -7,6 +7,7 @@ import Download from "@/components/site/Download";
 import HowItWorks from "@/components/site/HowItWorks";
 import AppGuide from "@/components/site/AppGuide";
 import Impact from "@/components/site/Impact";
+import ProjectTeam from "@/components/site/ProjectTeam";
 import Footer from "@/components/site/Footer";
 
 const Index = () => {
@@ -22,6 +23,7 @@ const Index = () => {
         <HowItWorks />
         <AppGuide />
         <Impact />
+        <ProjectTeam />
       </main>
       <Footer />
     </div>
