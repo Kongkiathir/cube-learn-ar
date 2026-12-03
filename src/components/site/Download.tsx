@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { FileDown, Smartphone, BookOpen, ScanLine, ClipboardList } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import FileDownloadButton from "@/components/site/FileDownloadButton";
 import { grades, lessonPlan, lessons, subjects, type AppLink, type Lesson } from "@/data/lessons";
 
 // องค์ประกอบจริงของชุด Printable Kit
@@ -22,19 +23,6 @@ const kits = subjects.flatMap((subject) =>
 );
 
 const gradeLabel = (g: string) => `ประถมศึกษาปีที่ ${g.replace("ป.", "")}`;
-
-// ดาวน์โหลด PDF ทุกบทเรียนในการ์ด เว้นจังหวะทีละไฟล์ เพราะเบราว์เซอร์มักรับแค่ไฟล์แรกถ้าสั่งพร้อมกัน
-const downloadMarkers = (ls: Lesson[]) =>
-  ls.forEach((l, i) =>
-    setTimeout(() => {
-      const a = document.createElement("a");
-      a.href = l.marker.url;
-      a.download = l.marker.name;
-      document.body.append(a);
-      a.click();
-      a.remove();
-    }, i * 800)
-  );
 
 // ช่อง QR + ลิงก์ของแต่ละแพลตฟอร์ม ถ้ายังไม่มีแอป (iOS) แสดงช่องว่าง "เร็ว ๆ นี้"
 const StoreTile = ({ platform, app, lesson }: { platform: "Android" | "iOS"; app?: AppLink; lesson: Lesson }) => (
@@ -109,9 +97,15 @@ const Download = () => (
               ))}
             </ul>
             <div className="mt-auto pt-6 space-y-2">
-              <Button variant="hero" size="sm" className="w-full justify-start" onClick={() => { trackEvent("download", { kit: k.subject, grade: k.grade, type: "pdf" }); downloadMarkers(k.lessons); }}>
-                <FileDown /> ดาวน์โหลด AR Marker (PDF)
-              </Button>
+              <FileDownloadButton
+                variant="hero"
+                files={k.lessons.map((l) => l.marker)}
+                title={`AR Marker ${k.subject} ${k.grade}`}
+                icon={<FileDown />}
+                onStart={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "pdf" })}
+              >
+                ดาวน์โหลด AR Marker (PDF)
+              </FileDownloadButton>
               <Dialog>
                 <DialogTrigger asChild>
                   <Button variant="soft" size="sm" className="w-full justify-start" onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "app" })}>
@@ -139,11 +133,16 @@ const Download = () => (
                   </ul>
                 </DialogContent>
               </Dialog>
-              <Button asChild variant="ghost" size="sm" className="w-full justify-start h-auto min-h-9 py-2 whitespace-normal text-left">
-                <a href={k.plan.url} download={k.plan.name} onClick={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "guide" })}>
-                  <BookOpen /> แผนการจัดการเรียนรู้บูรณาการสื่อ AR
-                </a>
-              </Button>
+              <FileDownloadButton
+                variant="ghost"
+                progressClassName="bg-primary/10"
+                files={[k.plan]}
+                title={`แผนการจัดการเรียนรู้ ${k.subject} ${k.grade}`}
+                icon={<BookOpen />}
+                onStart={() => trackEvent("download", { kit: k.subject, grade: k.grade, type: "guide" })}
+              >
+                แผนการจัดการเรียนรู้บูรณาการสื่อ AR
+              </FileDownloadButton>
             </div>
           </div>
         ))}

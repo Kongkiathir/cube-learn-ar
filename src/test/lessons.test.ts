@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { grades, lessonPlan, lessons, subjects } from "@/data/lessons";
 
@@ -30,6 +30,13 @@ describe("lessons app links", () => {
     const plans = subjects.flatMap((s) => grades.map((g) => lessonPlan(s, g)));
     expect(new Set(plans.map((p) => p.url)).size).toBe(6);
     for (const p of plans) expect(existsSync(`public${p.url}`), `${p.url} missing`).toBe(true);
-    expect(lessonPlan("วิทยาศาสตร์", "ป.1")).toEqual({ url: "/lesson-plans/sci1.pdf", name: "Lesson plan วิทย์ ป.1 แผนAและB.pdf" });
+    expect(lessonPlan("วิทยาศาสตร์", "ป.1")).toMatchObject({ url: "/lesson-plans/sci1.pdf", name: "Lesson plan วิทย์ ป.1 แผนAและB.pdf" });
+  });
+
+  it("file sizes shown on download buttons match the PDFs in public/", () => {
+    const files = [...lessons.map((l) => l.marker), ...subjects.flatMap((s) => grades.map((g) => lessonPlan(s, g)))];
+    for (const f of files) {
+      expect(f.size, `ขนาด ${f.url} ใน src/data/lessons.ts ไม่ตรงกับไฟล์จริง`).toBe(statSync(`public${f.url}`).size);
+    }
   });
 });
